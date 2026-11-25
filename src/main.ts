@@ -21,13 +21,13 @@ app.innerHTML = `
     <form id="search-form" class="search-panel" role="search" aria-label="Sök och filtrera salonger">
       <label class="visually-hidden" for="search">Ort, salong eller person</label>
       <div class="input-wrap">${icon('search')}<input id="search" type="search" placeholder="Sök ort, salong eller person" autocomplete="off"></div>
-      <div class="filter-groups">
-        <fieldset><legend>Utbildning</legend><div class="education-options">
+      <fieldset class="filter-controls"><legend>Filtrera</legend><div class="filter-groups">
+        <div class="education-options">
           <button type="button" class="filter-button trained" data-filter="trained" aria-pressed="false"><span class="qualification-symbol trained" aria-hidden="true"></span><span>Utbildning i hårbottenproblematik</span></button>
           <button type="button" class="filter-button diploma" data-filter="diploma" aria-pressed="false"><span class="qualification-symbol diploma" aria-hidden="true">${icon('diploma')}</span><span>Diplomerad i hårbottenproblematik</span></button>
-        </div></fieldset>
-        <fieldset><legend>Produkter</legend><button type="button" class="filter-button retailer" data-filter="retailer" aria-pressed="false"><span class="daikon-symbol" aria-hidden="true">D</span><span>Återförsäljare DAIKON</span></button></fieldset>
-      </div>
+        </div>
+        <div><button type="button" class="filter-button retailer" data-filter="retailer" aria-pressed="false"><span class="daikon-symbol" aria-hidden="true"><span>D</span></span><span>Återförsäljare DAIKON</span></button></div>
+      </div></fieldset>
       <div class="filter-summary"><span id="result-count" role="status" aria-live="polite">Läser in…</span><button type="reset" class="reset-button">Rensa alla</button></div>
     </form>
     <section class="map-panel" aria-label="Salongskarta"><div class="map-toolbar"><span>${icon('pin')}Salongskartan</span><button type="button" id="fit-map">Visa alla träffar ↗</button></div><div id="map" role="region" aria-label="Karta med salonger"></div><p id="map-status" class="map-status" role="status" hidden></p><div class="map-caption"><p id="map-coverage" hidden></p><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Rapportera kartfel ↗</a></div></section>
@@ -54,11 +54,11 @@ function address(salon: Salon) {
 }
 function retailerBadge(salon: Salon) {
   if (!hasDaikonBadge(salon)) return '';
-  return `<span class="daikon-badge"><i class="daikon-symbol" aria-hidden="true">D</i>Återförsäljare DAIKON</span>`;
+  return `<span class="daikon-badge"><i class="daikon-symbol" aria-hidden="true"><span>D</span></i>Återförsäljare DAIKON</span>`;
 }
 function qualificationSymbol(salon: Salon, withRetailer = false) {
   const kind = educationSymbol(salon);
-  return `<span class="qualification-symbol ${kind}" aria-hidden="true">${kind === 'diploma' ? icon('diploma') : ''}${withRetailer && hasDaikonBadge(salon) ? '<i class="daikon-symbol marker-daikon">D</i>' : ''}</span>`;
+  return `<span class="qualification-symbol ${kind}" aria-hidden="true">${kind === 'diploma' ? icon('diploma') : ''}${withRetailer && hasDaikonBadge(salon) ? '<i class="daikon-symbol marker-daikon"><span>D</span></i>' : ''}</span>`;
 }
 function qualificationBadge(salon: Salon) {
   const kind = educationSymbol(salon);
@@ -110,7 +110,8 @@ function selectSalon(id: string, openMap: boolean) {
   if (openMap) {
     const marker = markers.get(id);
     if (marker && map) {
-      map.setView(marker.getLatLng(), 13);
+      // Finish the move before calculating popup neighbours at the new zoom.
+      map.setView(marker.getLatLng(), 13, { animate: false });
       openSalonPopup(salonById(id)!, marker);
       document.querySelector('.map-panel')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -148,8 +149,9 @@ function fitResults() {
   if (!map) return;
   map.invalidateSize();
   const locations = results.flatMap(salon => salon.coordinates ? [L.latLng(salon.coordinates.lat, salon.coordinates.lng)] : []);
-  if (locations.length) map.fitBounds(L.latLngBounds(locations), { padding: [35, 35], maxZoom: 12 });
-  else map.fitBounds(swedenBounds, { padding: [16, 16] });
+  // An active initial fit animation can otherwise swallow a quick list selection.
+  if (locations.length) map.fitBounds(L.latLngBounds(locations), { padding: [35, 35], maxZoom: 12, animate: false });
+  else map.fitBounds(swedenBounds, { padding: [16, 16], animate: false });
 }
 function renderMarkers() {
   map?.closePopup();

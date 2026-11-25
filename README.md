@@ -2,7 +2,7 @@
 
 En fristående, statisk webbplats med Vite, TypeScript och Leaflet. Sökning, lista och karta använder samma filtrerade register. Allt sker i webbläsaren; ingen databas eller server krävs.
 
-**Lokal testversion: preliminära, ej aktualitetskontrollerade uppgifter från frisörnätverket.** Registret har 42 Excel-poster: 41 i Sverige och en i Mariehamn, Åland, Finland. Efter separat geokodning har 28 positioner sparats (22 exakta adress-/verksamhetspunkter och 6 ungefärliga); 14 behöver adresskontroll och finns bara i listan. En adressmatchning bekräftar inte att verksamheten finns kvar eller vilken entré som används. Namn, adresser och kontaktlänkar är bevarade. Lokala kontrollrapporter finns i `docs/geocoding-report.md` och `docs/import-report.md`; de ingår inte i Git-repot.
+**Lokal testversion: preliminära, ej aktualitetskontrollerade uppgifter från frisörnätverket.** Registret har 42 Excel-poster: 41 i Sverige och en i Mariehamn, Åland, Finland. Efter kartkompletteringen 2026-11-25 har alla 42 salonger kartpositioner (34 exakta adress-/verksamhetspunkter och 8 ungefärliga). Wild and Well visas på mottagningens bekräftade adress Videvägen 26, 641 49 Katrineholm med användarens adresspunkt. En adressmatchning bekräftar inte att verksamheten finns kvar eller vilken entré som används. Naturligtvis Salomonssons visas på Storgatan 17C, 571 31 Nässjö; Head Spas postnummer är rättat till 143 43. Lokala kontrollrapporter finns i `docs/marker-audit-report.md` och `docs/import-report.md`; de ingår inte i Git-repot.
 
 ## Starta på Windows
 
@@ -12,6 +12,8 @@ En fristående, statisk webbplats med Vite, TypeScript och Leaflet. Sökning, li
 npm.cmd install
 npm.cmd run dev
 ```
+
+Projektet använder Rollups officiella WebAssembly-variant (`@rollup/wasm-node`) via ett npm-alias och `overrides`. Det undviker den inbyggda Windows-modul som kan blockeras av Application Control, utan att ändra datorns säkerhetspolicy. Kör `npm.cmd install` efter att ha hämtat ändrade beroenden.
 
 Öppna adressen som Vite skriver ut, normalt **http://127.0.0.1:5173/**. Låt terminalen vara igång. Stoppa med Ctrl+C. `npm.cmd` fungerar även om PowerShell blockerar `npm.ps1`.
 
@@ -85,6 +87,8 @@ npm.cmd run test:e2e
 Importen stoppar vid okända symbolvärden, dubblett-ID:n, ofullständiga koordinater eller ett ifyllt fält för bekräftad utbildning som behöver kopplas till rätt person manuellt. Inga kartpositioner geokodas eller gissas. Kör tester och bygge efter ändringar; granska sidan. Registret valideras också i webbläsaren.
 
 Vid Excel-omimport bevaras tidigare sparade koordinater och geokodningsmetadata för samma ID om gatuadress, originaladress, postnummer, ort och land är oförändrade och Excel inte har nya koordinater. Vid ändrad adress återställs positionen till okänd om Excel saknar koordinater, så att en gammal position inte följer med fel adress.
+
+De 14 granskade kartkompletteringarna och adressrättningarna från 2026-11-25 finns i `scripts/map-corrections.json`. Importen tillämpar dem via `scripts/apply-map-corrections.mjs`, även om Excel fortfarande innehåller Salomonssons gamla adress eller Head Spas gamla postnummer, eller Wild and Wells gamla Sköldingeadress, och även utan ett tidigare register. Befintligt ID, namn och fullständig källadress måste matcha den granskade gamla eller rättade posten. Ny adress, ändrat namn eller avvikande källkoordinater stoppar importen för granskning innan registret skrivs. Ändra rättelsefilen vid nästa bekräftade flytt. Kim Beauty Rooms adress `Torsgatan 49 2` bevaras; kartpunkten gäller nummer 49. Inga geokodningsanrop görs i appen.
 
 ## Geokodning som separat engångsjobb
 

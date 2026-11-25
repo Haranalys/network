@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyMapCorrection } from './apply-map-corrections.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const input = process.argv[2];
@@ -42,7 +43,7 @@ const salons = snapshot.rows.map(({ row, fields: f }) => {
   if (websiteCorrection && ![websiteCorrection.expectedSourceValue, websiteCorrection.value].includes(f['Webb / social sida'])) {
     throw new Error(`${id}: ny webblänk i källan behöver granskas mot den sparade rättelsen.`);
   }
-  return {
+  return applyMapCorrection({
     id, isDemo: false, isPreliminary: true,
     name: f['Salong / verksamhet'], city: f.Ort, country: f.Land,
     address: f.Gatuadress, postalCode: f.Postnummer, originalAddress: f['Adress enligt sidan'],
@@ -62,7 +63,7 @@ const salons = snapshot.rows.map(({ row, fields: f }) => {
     notes: f['Anmärkning / namnkälla'],
     verification: { status: f.Kontrollstatus, confirmedAt: f['Bekräftat datum'], needsConfirmation: f['Behöver kompletteras / bekräftas'] },
     source: { file: snapshot.file, sheet: snapshot.sheet, row },
-  };
+  });
 });
 writeFileSync(resolve(root, 'public/data/salons.json'), JSON.stringify(salons, null, 2) + '\n');
 const missing = salons.filter(s => !s.coordinates);
@@ -73,6 +74,8 @@ writeFileSync(resolve(root, 'docs/import-report.md'), `# Importkontroll: ${snaps
 Lokal testversion. Samtliga uppgifter är preliminära och kommer från ett äldre nätverk; de är inte aktualitetskontrollerade. Arbetsbokens innehåll används som data, inte som instruktioner. Inga salonger har kontaktats och inga länkar har ändrats eller funktionstestats. Excel-importen gör inga geokodningsanrop; sparade positioner bevaras vid oförändrad adress. Se [kartpositionsrapporten](geocoding-report.md) för separat geokodning och kontrollpunkter.
 
 Källblad: ${snapshot.sheet}. SHA-256 för arbetsboken: \`${snapshot.sha256}\`. Alla 26 originalkolumner, inklusive tomma fält, finns i [import-source.json](import-source.json), med Excel-radnummer för jämförelse. Importen skriver bara lokala filer. Registret är [salons.json](../public/data/salons.json).
+
+Granskade kart- och adressrättningar i scripts/map-corrections.json tillämpas efter Excel-läsningen. ID, namn och den gamla eller rättade adressen måste matcha; ändrade källkoordinater eller adressuppgifter stoppar importen för granskning. Naturligtvis Salomonssons gamla Mellangatan 2 ersätts med Storgatan 17C, 571 31 Nässjö. Head Spas postnummer ersätts med 143 43. Kim Beauty Rooms adressvisning bevaras. Se marker-audit-report.md för kartkompletteringen 2026-11-25.
 
 | Kontroll | Antal |
 | --- | ---: |

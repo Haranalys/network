@@ -1,8 +1,52 @@
 import { test, expect } from '@playwright/test';
 import registry from '../public/data/salons.json' with { type: 'json' };
+import mapCorrections from '../scripts/map-corrections.json' with { type: 'json' };
 const positionedCount = registry.filter(salon => salon.coordinates).length;
 const diplomaPositionedCount = registry.filter(salon => salon.coordinates && salon.legacy.diplomaSymbol).length;
 const combinedPositionedCount = registry.filter(salon => salon.coordinates && salon.legacy.diplomaSymbol && salon.legacy.daikonSymbol).length;
+
+test('granskade salonger och en tidigare fungerande salong väljer rätt markör från listan', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('.salon-card')).toHaveCount(42);
+    await expect(page.locator('.leaflet-marker-icon')).toHaveCount(42);
+    for (const id of ['HA-002', ...mapCorrections.map(c => c.id)]) {
+      // Start each selection from a settled page; a preceding smooth scroll can
+      // otherwise compete with Playwright's automatic scroll to the next card.
+      await page.goto('/');
+      const salon = registry.find(s => s.id === id)!;
+      const card = page.locator(`.salon-card[data-id="${id}"]`);
+      await card.getByRole('button', { name: `Visa ${salon.name} på kartan`, exact: true }).click();
+      await expect(card).toHaveClass(/selected/);
+      await expect(page.locator('.salon-popup h3')).toHaveCount(1);
+      await expect(page.locator('.salon-popup h3')).toHaveText(salon.name);
+      await expect(page.locator('.salon-popup')).toContainText(salon.originalAddress);
+      // The selected salon's own marker must be visible after the map moves.
+      const namedMarker = page.locator(`.leaflet-marker-icon[title^="${salon.name}"]`);
+      await expect(namedMarker).toHaveCount(1);
+      await expect.poll(async () => {
+        const bounds = (await page.locator('#map').boundingBox())!;
+        const box = (await namedMarker.boundingBox())!;
+        return box.x >= bounds.x && box.y >= bounds.y && box.x + box.width <= bounds.x + bounds.width && box.y + box.height <= bounds.y + bounds.height;
+      }).toBe(true);
+      await expect(namedMarker, `${width}px: ${id}`).toBeInViewport();
+      // At salon zoom, Mariehamn must not remain inside the mainland map view.
+      const farMarker = page.locator('.leaflet-marker-icon[title^="Skönhetsmagasinet"]');
+      const mapBounds = (await page.locator('#map').boundingBox())!;
+      const farBounds = (await farMarker.boundingBox())!;
+      expect(farBounds.x + farBounds.width < mapBounds.x || farBounds.x > mapBounds.x + mapBounds.width
+        || farBounds.y + farBounds.height < mapBounds.y || farBounds.y > mapBounds.y + mapBounds.height).toBe(true);
+    }
+    await expect(page.locator('[data-id="HA-023"] .on-map')).toHaveCount(1);
+    await expect(page.locator('[data-id="HA-023"]')).toContainText('Videvägen 26, 641 49 Katrineholm');
+    await page.locator('.map-panel').screenshot({ path: `test-results/map-buttons-${width}.png` });
+  }
+  expect(errors).toEqual([]);
+});
 
 test('kompakt register visar bara positiva DAIKON-markeringar och söker i alla poster', async ({ page }) => {
   const errors: string[] = [];

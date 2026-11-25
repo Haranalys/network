@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import register from '../public/data/salons.json';
 import corrections from '../scripts/registry-corrections.json';
+import mapCorrections from '../scripts/map-corrections.json';
 import { educationSymbol, filterSalons, hasDaikonBadge, parseSalons, safeWebUrl } from './data';
 
 // Private audit files stay local. A fresh checkout needs only the public registry.
@@ -50,11 +51,12 @@ describe('Excel-import och sökning', () => {
   it.skipIf(!source)('bevarar namn, personer, adresser och kontaktlänkar exakt mot lokal privat källsnapshot', () => {
     source!.rows.forEach(({ fields: f, row }, index) => {
       const salon = register[index];
+      const updates = mapCorrections.find(correction => correction.id === salon.id)?.updates;
       expect(salon.name).toBe(f['Salong / verksamhet']);
-      expect(salon.address).toBe(f.Gatuadress);
-      expect(salon.originalAddress).toBe(f['Adress enligt sidan']);
-      expect(salon.postalCode).toBe(f.Postnummer);
-      expect(salon.city).toBe(f.Ort);
+      expect(salon.address).toBe(updates?.address ?? f.Gatuadress);
+      expect(salon.originalAddress).toBe(updates?.originalAddress ?? f['Adress enligt sidan']);
+      expect(salon.postalCode).toBe(updates?.postalCode ?? f.Postnummer);
+      expect(salon.city).toBe(updates?.city ?? f.Ort);
       expect(salon.country).toBe(f.Land);
       expect(salon.contact).toEqual({ website: corrections.find(correction => correction.id === salon.id)?.value ?? f['Webb / social sida'], bookingUrl: f.Bokningslänk, email: f['E-post'], phone: f.Telefon });
       expect(salon.people?.map(person => person.name) ?? null).toEqual(f['Personer enligt sidan']?.split(/;|\s+och\s+/).map(name => name.trim()) ?? null);
@@ -65,10 +67,10 @@ describe('Excel-import och sökning', () => {
     });
   });
   it('använder bara dokumenterade adressmatchningar och bevarar övriga okända uppgifter', () => {
-    expect(salons.filter(s => s.coordinates)).toHaveLength(28);
-    expect(salons.filter(s => !s.coordinates)).toHaveLength(14);
-    expect(salons.filter(s => s.position?.precision === 'exact')).toHaveLength(22);
-    expect(salons.filter(s => s.position?.precision === 'approximate')).toHaveLength(6);
+    expect(salons.filter(s => s.coordinates)).toHaveLength(42);
+    expect(salons.filter(s => !s.coordinates)).toHaveLength(0);
+    expect(salons.filter(s => s.position?.precision === 'exact')).toHaveLength(34);
+    expect(salons.filter(s => s.position?.precision === 'approximate')).toHaveLength(8);
     const candidates = geocodingCache || followupCache || photonCache ? [
       ...[...Object.values(geocodingCache ?? {}), ...Object.values(followupCache ?? {})].flatMap(entry => entry.results),
       ...Object.values(photonCache ?? {}).flatMap(entry => entry.features.map(feature => ({ lat: feature.geometry.coordinates[1], lon: feature.geometry.coordinates[0] }))),
@@ -76,13 +78,19 @@ describe('Excel-import och sökning', () => {
     register.filter(salon => salon.coordinates).forEach(salon => {
       expect(['address-match', 'approximate-position']).toContain(salon.geocoding.status);
       expect(Number.isFinite(salon.coordinates!.lat) && Number.isFinite(salon.coordinates!.lng)).toBe(true);
-      expect(salon.position?.source.licence).toContain('ODbL');
-      if (salon.position?.method === 'shared-building-entrances-midpoint') {
+      const correction = mapCorrections.find(correction => correction.id === salon.id);
+      if (correction) {
+        expect(salon.coordinates).toEqual(correction.coordinates);
+        expect(salon.position).toEqual(correction.position);
+      } else if (salon.position?.method === 'shared-building-entrances-midpoint') {
         expect(salon.coordinates).toEqual({ lat: (59.2501306 + 59.250308)/2, lng: (17.9981633 + 17.9981402)/2 });
         expect(salon.position.precision).toBe('approximate');
-      } else if (candidates) expect(candidates.some(candidate => Number(candidate.lat) === salon.coordinates!.lat && Number(candidate.lon) === salon.coordinates!.lng)).toBe(true);
+      } else {
+        expect(salon.position?.source.licence).toContain('ODbL');
+        if (candidates) expect(candidates.some(candidate => Number(candidate.lat) === salon.coordinates!.lat && Number(candidate.lon) === salon.coordinates!.lng)).toBe(true);
+      }
     });
-    expect(salons.find(s => s.id === 'HA-027')?.coordinates).toBeNull();
+    expect(salons.find(s => s.id === 'HA-027')?.originalAddress).toBe('Torsgatan 49 2, 113 37 Stockholm');
     expect(salons.every(s => s.services === null && s.daikonRetailer === null)).toBe(true);
     expect(salons.every(s => (s.people ?? []).every(p => p.educations === null))).toBe(true);
     expect(filter('', 'legacy:diploma')).toHaveLength(31);

@@ -9,13 +9,16 @@
     "address": "Myrgatan 10",
     "postalCode": "774 31",
     "originalAddress": "Myrgatan 10, 774 31 Avesta",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 60.145322,
+      "lng": 16.163294
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Enbart gata/område hittades, ingen matchande adresspunkt med husnummer.",
-      "query": "Myrgatan 10, 774 31 Avesta, Sverige",
-      "fetchedAt": "2026-11-17T10:05:04.568Z"
+      "provider": "Hitta / användarunderlag",
+      "status": "address-match",
+      "matchedAddress": "Myrgatan 10, 774 31 Avesta",
+      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -50,6 +53,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 8
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta / användarunderlag",
+        "url": "https://www.hitta.se/",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
     }
   },
   {
@@ -152,13 +167,16 @@
     "address": "Kyrkogatan 2",
     "postalCode": null,
     "originalAddress": "Kyrkogatan 2, Grythyttan",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 59.706088,
+      "lng": 14.537011
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Enbart gata/område hittades, ingen matchande adresspunkt med husnummer.",
-      "query": "Kyrkogatan 2, Grythyttan, Sverige",
-      "fetchedAt": "2026-11-17T10:05:07.226Z"
+      "provider": "Hitta / användarunderlag",
+      "status": "address-match",
+      "matchedAddress": "Kyrkogatan 2, Grythyttan",
+      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -189,6 +207,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 10
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta / användarunderlag",
+        "url": "https://www.hitta.se/",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
     }
   },
   {
@@ -951,13 +981,16 @@
     "address": "Hamntorget 2H",
     "postalCode": "234 40",
     "originalAddress": "Hamntorget 2H, 234 40 Lomma",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 55.67558,
+      "lng": 13.07051
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Enbart gata/område hittades, ingen matchande adresspunkt med husnummer.",
-      "query": "Hamntorget 2H, 234 40 Lomma, Sverige",
-      "fetchedAt": "2026-11-17T10:05:26.672Z"
+      "provider": "Ratsit",
+      "status": "address-match",
+      "matchedAddress": "Hamntorget 2H, 234 40 Lomma",
+      "reason": "Matchad adresspunkt med husnummer på företagets adress. Entré är inte separat verifierad.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -988,6 +1021,20 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 22
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Ratsit",
+        "url": "https://www.ratsit.se/5593442949-Clipzo_AB",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [
+        "https://clipzo.nu/"
+      ],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Matchad adresspunkt med husnummer på företagets adress. Entré är inte separat verifierad."
     }
   },
   {
@@ -1134,13 +1181,16 @@
     "address": "Knäppingsborgsgatan 38",
     "postalCode": "602 26",
     "originalAddress": "Knäppingsborgsgatan 38, 602 26 Norrköping",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 58.59107,
+      "lng": 16.195667
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Enbart gata/område hittades, ingen matchande adresspunkt med husnummer.",
-      "query": "Knäppingsborgsgatan 38, 602 26 Norrköping, Sverige",
-      "fetchedAt": "2026-11-17T10:05:32.220Z"
+      "provider": "Hitta / användarunderlag",
+      "status": "address-match",
+      "matchedAddress": "Knäppingsborgsgatan 38, 602 26 Norrköping",
+      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
+      "reviewedOn": "2026-11-25"
     },
     "people": null,
     "services": null,
@@ -1166,6 +1216,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 25
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta / användarunderlag",
+        "url": "https://www.hitta.se/",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
     }
   },
   {
@@ -1246,16 +1308,19 @@
     "name": "Naturligtvis Salomonssons",
     "city": "Nässjö",
     "country": "Sverige",
-    "address": "Mellangatan 2",
-    "postalCode": "571 41",
-    "originalAddress": "Mellangatan 2, 571 41 Nässjö",
-    "coordinates": null,
+    "address": "Storgatan 17C",
+    "postalCode": "571 31",
+    "originalAddress": "Storgatan 17C, 571 31 Nässjö",
+    "coordinates": {
+      "lat": 57.65114,
+      "lng": 14.69803
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Enbart gata/område hittades, ingen matchande adresspunkt med husnummer.",
-      "query": "Mellangatan 2, 571 41 Nässjö, Sverige",
-      "fetchedAt": "2026-11-17T10:05:33.648Z"
+      "provider": "Ratsit",
+      "status": "address-match",
+      "matchedAddress": "Storgatan 17C, 571 31 Nässjö",
+      "reason": "Matchad adresspunkt med husnummer på företagets adress. Entré är inte separat verifierad.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -1286,6 +1351,20 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 27
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Ratsit",
+        "url": "https://www.ratsit.se/5563857936-Naturligtvis_Salomonssons_AB",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [
+        "https://www.nnab.se/nyheter/frisorsalong-satsade-i-stadskarnan-fick-flera-nya-kunder/"
+      ],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Matchad adresspunkt med husnummer på företagets adress. Entré är inte separat verifierad."
     }
   },
   {
@@ -1298,13 +1377,16 @@
     "address": "Gamla Holmsbacksvägen 14",
     "postalCode": "457 97",
     "originalAddress": "Gamla Holmsbacksvägen 14, 457 97 Resö, Tanum",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 58.801583,
+      "lng": 11.179943
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Ingen adress hittades.",
-      "query": "Gamla Holmsbacksvägen 14, 457 97 Resö, Tanum, Sverige",
-      "fetchedAt": "2026-11-17T10:05:34.884Z"
+      "provider": "Hitta / användarunderlag",
+      "status": "address-match",
+      "matchedAddress": "Gamla Holmsbacksvägen 14, 457 97 Resö, Tanum",
+      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -1335,6 +1417,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 28
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta / användarunderlag",
+        "url": "https://www.hitta.se/",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
     }
   },
   {
@@ -1417,18 +1511,21 @@
     "isDemo": false,
     "isPreliminary": true,
     "name": "Wild and Well",
-    "city": "Sköldinge",
+    "city": "Katrineholm",
     "country": "Sverige",
-    "address": "Villahagen Solhem 2",
-    "postalCode": "641 99",
-    "originalAddress": "Villahagen Solhem 2, 641 99 Sköldinge",
-    "coordinates": null,
+    "address": "Videvägen 26",
+    "postalCode": "641 49",
+    "originalAddress": "Videvägen 26, 641 49 Katrineholm",
+    "coordinates": {
+      "lat": 59.000256,
+      "lng": 16.23598
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Ingen adress hittades.",
-      "query": "Villahagen Solhem 2, 641 99 Sköldinge, Sverige",
-      "fetchedAt": "2026-11-17T10:05:38.021Z"
+      "provider": "Wild&Well / användarunderlag",
+      "status": "address-match",
+      "matchedAddress": "Videvägen 26, 641 49 Katrineholm",
+      "reason": "Mottagningens adress bekräftas av verksamhetens egen kontaktsida. Adresspunkt enligt användarens koordinater 2026-11-25; separat entré har inte antagits.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -1459,6 +1556,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 30
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Wild&Well / användarunderlag",
+        "url": "https://www.wildandwell.se/kontakta-mig",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Mottagningens adress bekräftas av verksamhetens egen kontaktsida. Adresspunkt enligt användarens koordinater 2026-11-25; separat entré har inte antagits."
     }
   },
   {
@@ -1553,13 +1662,16 @@
     "address": "Östgötagatan 55",
     "postalCode": "116 25",
     "originalAddress": "Östgötagatan 55, 116 25 Stockholm",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 59.312478,
+      "lng": 18.077678
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Gata och husnummer matchar men postnummer/ort avviker: källan 116 25, kartunderlaget 116 23.",
-      "query": "Östgötagatan 55, 116 25 Stockholm, Sverige",
-      "fetchedAt": "2026-11-17T10:05:40.735Z"
+      "provider": "Hitta / användarunderlag",
+      "status": "address-match",
+      "matchedAddress": "Östgötagatan 55, 116 25 Stockholm",
+      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
+      "reviewedOn": "2026-11-25"
     },
     "people": null,
     "services": null,
@@ -1585,6 +1697,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 32
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta / användarunderlag",
+        "url": "https://www.hitta.se/",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
     }
   },
   {
@@ -1665,13 +1789,16 @@
     "address": "Torsgatan 49 2",
     "postalCode": "113 37",
     "originalAddress": "Torsgatan 49 2, 113 37 Stockholm",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 59.341818,
+      "lng": 18.037007
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Adressen ”Torsgatan 49 2” är tvetydig (gatunummer/våning). Behöver klarläggas före placering.",
-      "query": "Torsgatan 49 2, 113 37 Stockholm, Sverige",
-      "fetchedAt": null
+      "provider": "Hitta / användarunderlag",
+      "status": "approximate-position",
+      "matchedAddress": "Torsgatan 49 2, 113 37 Stockholm",
+      "reason": "Adresspunkt för Torsgatan 49. Registrets Torsgatan 49 2 bevaras; sista tvåans betydelse och entré har inte antagits.",
+      "reviewedOn": "2026-11-25"
     },
     "people": null,
     "services": null,
@@ -1697,6 +1824,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 34
+    },
+    "position": {
+      "precision": "approximate",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta / användarunderlag",
+        "url": "https://www.hitta.se/",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Adresspunkt för Torsgatan 49. Registrets Torsgatan 49 2 bevaras; sista tvåans betydelse och entré har inte antagits."
     }
   },
   {
@@ -1784,13 +1923,16 @@
     "address": "Löjtnantsgatan 2",
     "postalCode": "115 50",
     "originalAddress": "Löjtnantsgatan 2, 115 50 Stockholm",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 59.343773,
+      "lng": 18.083934
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Enbart gata/område hittades, ingen matchande adresspunkt med husnummer.",
-      "query": "Löjtnantsgatan 2, 115 50 Stockholm, Sverige",
-      "fetchedAt": "2026-11-17T10:05:45.659Z"
+      "provider": "Hitta / användarunderlag",
+      "status": "address-match",
+      "matchedAddress": "Löjtnantsgatan 2, 115 50 Stockholm",
+      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -1821,6 +1963,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 36
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta / användarunderlag",
+        "url": "https://www.hitta.se/",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
     }
   },
   {
@@ -1975,13 +2129,16 @@
     "address": "Stockholmsvägen 45",
     "postalCode": "182 78",
     "originalAddress": "Stockholmsvägen 45, 182 78 Stocksund",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 59.38497063100415,
+      "lng": 18.058147689103453
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Gata och husnummer matchar men postnummer/ort avviker: källan 182 78, kartunderlaget 182 07.",
-      "query": "Stockholmsvägen 45, 182 78 Stocksund, Sverige",
-      "fetchedAt": "2026-11-17T10:05:50.459Z"
+      "provider": "Hitta",
+      "status": "approximate-position",
+      "matchedAddress": "Stockholmsvägen 45, 182 78 Stocksund",
+      "reason": "Företagets egen Hitta-kartpunkt för Stockholmsvägen 45 utan bokstav. Ingen entré eller annan verksamhet har valts som ersättning. Entré är obekräftad.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -2012,6 +2169,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 39
+    },
+    "position": {
+      "precision": "approximate",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/verksamhet/stocksund-klippotek-fjpuvykq",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Företagets egen Hitta-kartpunkt för Stockholmsvägen 45 utan bokstav. Ingen entré eller annan verksamhet har valts som ersättning. Entré är obekräftad."
     }
   },
   {
@@ -2024,13 +2193,16 @@
     "address": "Marieborgsgatan 6",
     "postalCode": "174 62",
     "originalAddress": "Marieborgsgatan 6, 174 62 Sundbyberg",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 59.38482,
+      "lng": 17.954905
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Enbart gata/område hittades, ingen matchande adresspunkt med husnummer.",
-      "query": "Marieborgsgatan 6, 174 62 Sundbyberg, Sverige",
-      "fetchedAt": "2026-11-17T10:05:51.813Z"
+      "provider": "Hitta / användarunderlag",
+      "status": "address-match",
+      "matchedAddress": "Marieborgsgatan 6, 174 62 Sundbyberg",
+      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -2061,6 +2233,18 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 40
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta / användarunderlag",
+        "url": "https://www.hitta.se/",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
     }
   },
   {
@@ -2358,15 +2542,18 @@
     "city": "Vårby",
     "country": "Sverige",
     "address": "Mogårdsvägen 13",
-    "postalCode": "143 42",
-    "originalAddress": "Mogårdsvägen 13, 143 42 Vårby",
-    "coordinates": null,
+    "postalCode": "143 43",
+    "originalAddress": "Mogårdsvägen 13, 143 43 Vårby",
+    "coordinates": {
+      "lat": 59.26458,
+      "lng": 17.89034
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Enbart gata/område hittades, ingen matchande adresspunkt med husnummer.",
-      "query": "Mogårdsvägen 13, 143 42 Vårby, Sverige",
-      "fetchedAt": "2026-11-17T10:05:59.710Z"
+      "provider": "Hitta / användarunderlag",
+      "status": "address-match",
+      "matchedAddress": "Mogårdsvägen 13, 143 43 Vårby",
+      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -2397,6 +2584,20 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 45
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta / användarunderlag",
+        "url": "https://www.hitta.se/",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [
+        "https://www.hitta.se/stockholms%2Bl%C3%A4n/v%C3%A5rby/mog%C3%A5rdsv%C3%A4gen/omr%C3%A5de/3002651558"
+      ],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
     }
   },
   {
@@ -2552,13 +2753,16 @@
     "address": "Hagagatan 1B",
     "postalCode": "573 74",
     "originalAddress": "Hagagatan 1B, 573 74 Ydre",
-    "coordinates": null,
+    "coordinates": {
+      "lat": 57.8246,
+      "lng": 15.27654
+    },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
-      "status": "needs-review",
-      "reason": "Enbart gata/område hittades, ingen matchande adresspunkt med husnummer.",
-      "query": "Hagagatan 1B, 573 74 Ydre, Sverige",
-      "fetchedAt": "2026-11-17T10:06:04.338Z"
+      "provider": "Ratsit",
+      "status": "address-match",
+      "matchedAddress": "Hagagatan 1B, 573 74 Ydre",
+      "reason": "Matchad adresspunkt med husnummer på företagets adress. Entré är inte separat verifierad.",
+      "reviewedOn": "2026-11-25"
     },
     "people": [
       {
@@ -2593,6 +2797,21 @@
       "file": "Haranalys_salongregister.xlsx",
       "sheet": "Salongsregister",
       "row": 48
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Ratsit",
+        "url": "https://www.ratsit.se/5594467754-KHKlipphornan_AB",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "supportingUrls": [
+        "https://ydrenaringsliv.se/klipphornan-harfint/",
+        "https://www.hitta.se/verksamhet/klipphornan-harfint-ctvhkrxak"
+      ],
+      "reviewedOn": "2026-11-25",
+      "reviewNote": "Matchad adresspunkt med husnummer på företagets adress. Entré är inte separat verifierad."
     }
   },
   {
