@@ -31,3 +31,91 @@
 @media(min-width:1000px){.filter-groups{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:20px}}
 @media(max-width:480px){.search-panel{padding:13px;margin-top:14px}.education-options{grid-template-columns:1fr}.filter-button{width:100%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Visual direction for the salon directory. */
+:root {
+  --paper: #fffefa;
+  --forest: #234b40;
+  --sage: #e8eee5;
+  --copper: #9b623e;
+  --line: #dedfd4;
+  background: #f7f5ed;
+}
+
+.site-header {
+  min-height: 76px;
+  align-items: center;
+}
+
+.brand { color: var(--forest); }
+.site-header > span { color: var(--forest); font-size: 13px; }
+
+.intro {
+  margin-top: 24px;
+  padding: clamp(28px, 5vw, 60px);
+  border: 1px solid #d7e0d4;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at top right, #f8f5df, transparent 62%), var(--sage);
+}
+
+.intro h1 {
+  margin-bottom: 12px;
+  color: var(--forest);
+  font: 600 clamp(42px, 6.4vw, 76px)/.99 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.intro p { color: #3d554c; font-size: clamp(14px, 2vw, 17px); }
+
+.search-panel, .map-panel {
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px #234b400b;
+}
+
+.search-panel input { border-radius: 10px; background: #fbfaf4; }
+.filter-controls legend { color: var(--forest); }
+.filter-button[aria-pressed=false] { background: #f7f8f3; }
+.filter-button[aria-pressed=false]:hover { background: var(--sage); border-color: #7b9588; }
+.filter-summary .reset-button { color: var(--forest); }
+
+.map-toolbar {
+  background: var(--forest);
+  color: #fffefa;
+}
+
+.map-toolbar > span { font-weight: 600; }
+.map-toolbar button {
+  border: 1px solid #ffffff80;
+  border-radius: 20px;
+  padding: 4px 9px;
+}
+.map-toolbar button:hover { background: #ffffff22; }
+
+.directory { margin-top: 32px; }
+.results-heading h2 {
+  color: var(--forest);
+  font: 600 42px/1.1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.02em;
+}
+
+.salon-list { display: grid; gap: 12px; border-top: 0; }
+.salon-card, .empty-state {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.salon-card h3 {
+  color: var(--forest);
+  font: 700 28px/1.05 'Cormorant Garamond', Georgia, serif;
+}
+.salon-card.selected { background: #eef4ea; box-shadow: inset 4px 0 var(--forest); }
+.salon-card .on-map {
+  padding: 5px 9px;
+  border: 1px solid #c9d6cc;
+  border-radius: 8px;
+  color: var(--forest);
+}
+.salon-card .on-map:hover { background: var(--sage); }
+.booking-link { color: var(--copper); }
