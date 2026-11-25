@@ -65,7 +65,7 @@ Redigera **public/data/salons.json** i en texteditor. Filen ska vara giltig UTF-
 
 Sökningen matchar ort, salongsnamn och personnamn utan hänsyn till versaler eller svenska diakritiska tecken. Flera sökord måste alla matcha samma salong. Sökfält och tre filterknappar finns i en gemensam ruta som är bredare än kartan på dator och följer kartans bredd på mobil. Knapparna kan slås på/av med klick eller tangentbord och visar sitt läge med `aria-pressed`.
 
-Grundutbildning inkluderar även diplomerade. Diplomeringsfiltret kräver diplomeringsuppgift i registret. De två utbildningsvalen kombineras som union; DAIKON och sökning begränsar detta urval. DAIKON kräver en positiv återförsäljaruppgift enligt samma logik som märkningen i korten, aldrig bara okänd status. Positiv äldre symbol räknas som registeruppgift, men ett uttryckligt aktuellt nej har företräde. Utan valda filter visas alla sökträffar. ”X av Y salonger” räknar även poster utan koordinater, och ”Rensa alla” återställer sökning och samtliga knappar. Vid noll träffar finns samma återställning i meddelandet.
+Grundutbildning inkluderar även diplomerade. Diplomeringsfiltret kräver diplomeringsuppgift i registret. När båda utbildningsvalen är aktiva visas bara diplomerade salonger. DAIKON och sökning kan begränsa urvalet ytterligare. DAIKON kräver en positiv återförsäljaruppgift enligt samma logik som märkningen i korten, aldrig bara okänd status. Positiv äldre symbol räknas som registeruppgift, men ett uttryckligt aktuellt nej har företräde. Utan valda filter visas alla sökträffar. ”X av Y salonger” räknar även poster utan koordinater, och ”Rensa alla” återställer sökning och samtliga knappar. Vid noll träffar finns samma återställning i meddelandet.
 
 Kartan visas först och den kompakta listan under, även på mobil. Lista och karta använder samma urval, men poster utan koordinater finns bara i listan. Tomma fält, kontrollanmärkningar och individuella preliminärmärken döljs i besökarvyn; alla uppgifter finns kvar i registret. En kort gemensam testupplysning visas ovanför sökningen.
 
@@ -144,7 +144,7 @@ Bygge och ordinarie tester fungerar med bara repots filer. Testet som jämför m
 
 ## Positionernas precision och rättade källdata
 
-Varje placerad salong har position.precision (exact eller approximate), position.source (leverantör, URL, licens), position.reviewedOn och vid behov position.method, supportingUrls och reviewNote. Dessa granskningsuppgifter är skilda från besökartexten. Endast ungefärliga positioner får texten **Ungefärlig placering** i popupen. Exakt betyder matchad adress/namngiven verksamhetspunkt, inte GPS-verifierad entré. Redan granskade koordinater ändras inte vid komplettering.
+Varje placerad salong har position.precision (exact eller approximate), position.source (leverantör, URL, licens), position.reviewedOn och vid behov position.method, supportingUrls och reviewNote. Kartans informationsruta visar salongens adress. Uppgifterna om kartnålens precision sparas i registret för granskning. Exakt betyder matchad adress/namngiven verksamhetspunkt, inte GPS-verifierad entré. Redan granskade koordinater ändras inte vid komplettering.
 
 Avvikande postnummer stoppar inte en manuellt granskad träff om gata, husnummer/byggnad och ort kan bekräftas. Delade husnummer bedöms mot byggnad och kontakter. Vid känd byggnad/verksamhetspunkt men osäker del eller entré används approximate; godtyckliga gatu-/ortscentrum används inte. Flyttförslag och verkligt tvetydiga uppgifter ligger i den lokala rapporten docs/position-review-report.md.
 

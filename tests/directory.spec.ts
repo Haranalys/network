@@ -128,8 +128,13 @@ test('filterknappar fungerar med tangentbord, kombineras och återställs med Re
   await expect(page.locator('.salon-card')).toHaveCount(13);
   await retailer.click();
   await expect(retailer).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#result-count')).toHaveText('31 av 42 salonger');
+  await expect(page.locator('.salon-card')).toHaveCount(31);
+  await expect(page.locator('.leaflet-marker-icon')).toHaveCount(diplomaPositionedCount);
+  await diploma.click();
+  await expect(trained).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.salon-card')).toHaveCount(42);
-  await trained.click();
+  await diploma.click();
   await expect(page.locator('.salon-card')).toHaveCount(31);
   await page.getByRole('searchbox').fill('Pia');
   await expect(page.getByText('Inga salonger hittades')).toBeVisible();
@@ -213,14 +218,11 @@ test('felaktigt register ger tydligt fel', async ({ page }) => {
   await expect(page.getByRole('searchbox')).toBeDisabled();
 });
 
- test('ungefärlig placering visas i popup utan att källanteckningar läcker ut', async ({ page }) => {
+test('kartans popup visar adressen utan uppgifter om kartnålens precision', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('searchbox').fill('Hamnsalongerna');
-  await expect(page.locator('.salon-card')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Visa Hamnsalongerna på kartan' }).click();
-  await expect(page.locator('.salon-popup .position-notice')).toHaveText('Ungefärlig placering');
-  await expect(page.locator('.salon-popup')).not.toContainText('OSM');
-  await page.getByRole('searchbox').fill('Anita Oskarsson');
-  await page.getByRole('button', { name: 'Visa Anita Oskarsson på kartan' }).click();
-  await expect(page.locator('.salon-popup .position-notice')).toHaveCount(0);
+  await page.getByRole('searchbox').fill('Beauty Treatments');
+  await page.getByRole('button', { name: 'Visa Beauty Treatments på kartan' }).click();
+  const popup = page.locator('.salon-popup');
+  await expect(popup).toContainText('Vartoftagatan 47A, 118 30 Stockholm');
+  await expect(popup).not.toContainText(/Ungefärlig placering|OSM/);
 });

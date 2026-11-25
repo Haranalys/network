@@ -15,7 +15,7 @@ const beforeReview = localAudits['../docs/position-review-before.json'] as { id:
 const salons = parseSalons(register);
 const filter = (search = '', education = '', daikon = '') => filterSalons(salons, { search, education, daikon });
 describe('Excel-import och sökning', () => {
-  it('kombinerar utbildningsval som union och DAIKON och sökning som snitt', () => {
+  it('kräver att salongen matchar alla aktiva filter', () => {
     const base = salons[0];
     const examples = [
       { ...base, id: 'trained', name: 'Utbildad', legacy: { diplomaSymbol: null, daikonSymbol: null, educationStatement: 'Utbildning i hårbottenproblematik' } },
@@ -27,7 +27,7 @@ describe('Excel-import och sökning', () => {
     expect(apply()).toEqual(['trained', 'diploma', 'unknown']);
     expect(apply(true)).toEqual(['trained', 'diploma']);
     expect(apply(false, true)).toEqual(['diploma']);
-    expect(apply(true, true)).toEqual(['trained', 'diploma']);
+    expect(apply(true, true)).toEqual(['diploma']);
     expect(apply(false, true, true)).toEqual(['diploma']);
     expect(apply(true, true, true, 'Utbildad')).toEqual([]);
     expect(apply(false, false, true)).toEqual(['diploma']);

@@ -48,10 +48,10 @@ export function filterSalons(salons: Salon[], filters: Filters): Salon[] {
   const terms = normalize(filters.search).split(/\s+/).filter(Boolean);
   return salons.filter(salon => {
     const searchable = normalize([salon.name, salon.city, ...(salon.people ?? []).map(person => person.name)].join(' '));
+    const qualification = educationSymbol(salon);
     return terms.every(term => searchable.includes(term))
-      && ((!filters.trained && !filters.diploma)
-        || (filters.trained && educationSymbol(salon) !== 'neutral')
-        || (filters.diploma && educationSymbol(salon) === 'diploma'))
+      && (!filters.trained || qualification !== 'neutral')
+      && (!filters.diploma || qualification === 'diploma')
       && (!filters.retailer || hasDaikonBadge(salon))
       && (!filters.education || (filters.education === 'legacy:diploma' ? salon.legacy?.diplomaSymbol === true
         : filters.education === 'legacy:education' ? !!salon.legacy?.educationStatement
