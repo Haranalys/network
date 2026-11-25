@@ -14,7 +14,7 @@ const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&am
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
   <a class="skip-link" href="#results">Till salongslistan</a>
-  <header class="site-header"><a class="brand" href="./" aria-label="Håranalys startsida">HÅRANALYS</a><span>Frisörnätverk</span></header>
+  <header class="site-header"><a class="brand" href="./" aria-label="Håranalys startsida">Frisörnätverk</a><span></span></header>
   <main>
     <section class="intro" aria-labelledby="page-title"><h1 id="page-title">Hitta hjälp nära dig</h1><p>Hitta frisörer och behandlare. Sök på ort, salong eller person.</p></section>
 
@@ -130,7 +130,7 @@ function openSalonPopup(salon: Salon, marker: L.Marker) {
   if (neighbours.length) {
     const choices = document.createElement('div');
     choices.className = 'nearby-salons';
-    choices.innerHTML = '<p>Fler salonger här</p>';
+    choices.innerHTML = '<p>Fler salonger i närheten</p>';
     neighbours.forEach(other => {
       const button = document.createElement('button');
       button.type = 'button';
