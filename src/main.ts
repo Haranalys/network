@@ -14,31 +14,48 @@ const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&am
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
   <a class="skip-link" href="#results">Till salongslistan</a>
-  <header class="site-header"><a class="brand" href="./" aria-label="Håranalys startsida">Frisörnätverk</a><span></span></header>
+  <header class="site-header"><a class="brand" href="./" aria-label="Frisörnätverkets startsida">Frisörnätverk</a></header>
   <main>
-    <section class="intro" aria-labelledby="page-title"><h1 id="page-title">Hitta hjälp nära dig</h1><p>Hitta frisörer och behandlare. Sök på ort, salong eller person.</p></section>
+    <section class="intro" aria-labelledby="page-title"><h1 id="page-title">Hitta hjälp nära dig</h1><p>Hitta frisörer och behandlare inom vårt Frisörnätverk.</p></section>
 
     <form id="search-form" class="search-panel" role="search" aria-label="Sök och filtrera salonger">
       <label class="visually-hidden" for="search">Ort, salong eller person</label>
       <div class="input-wrap">${icon('search')}<input id="search" type="search" placeholder="Sök ort, salong eller person" autocomplete="off"></div>
-      <fieldset class="filter-controls"><legend>Filtrera</legend><div class="filter-groups">
-        <div class="education-options">
+      <fieldset class="filter-controls">
+        <legend>Filter</legend>
+        <div class="filter-groups">
           <button type="button" class="filter-button trained" data-filter="trained" aria-pressed="false"><span class="qualification-symbol trained" aria-hidden="true"></span><span>Utbildning i hårbottenproblematik</span></button>
           <button type="button" class="filter-button diploma" data-filter="diploma" aria-pressed="false"><span class="qualification-symbol diploma" aria-hidden="true">${icon('diploma')}</span><span>Diplomerad i hårbottenproblematik</span></button>
+          <button type="button" class="filter-button retailer" data-filter="retailer" aria-pressed="false"><span class="daikon-symbol" aria-hidden="true"><span>D</span></span><span>Återförsäljare DAIKON</span></button>
         </div>
-        <div><button type="button" class="filter-button retailer" data-filter="retailer" aria-pressed="false"><span class="daikon-symbol" aria-hidden="true"><span>D</span></span><span>Återförsäljare DAIKON</span></button></div>
-      </div></fieldset>
-      <div class="filter-summary"><span id="result-count" role="status" aria-live="polite">Läser in…</span><button type="reset" class="reset-button">Rensa alla</button></div>
+      </fieldset>
+      <div class="results-toolbar">
+        <span id="result-count" role="status">Läser in…</span>
+        <button type="reset" class="reset-button" hidden>Rensa alla</button>
+        <a class="to-directory" href="#results">Till salongslistan ↓</a>
+      </div>
     </form>
-    <section class="map-panel" aria-label="Salongskarta"><div class="map-toolbar"><span>${icon('pin')}Salongskartan</span><button type="button" id="fit-map">Visa alla träffar ↗</button></div><div id="map" role="region" aria-label="Karta med salonger"></div><p id="map-status" class="map-status" role="status" hidden></p><div class="map-caption"><p id="map-coverage" hidden></p><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Rapportera kartfel ↗</a></div></section>
-    <section class="directory" aria-labelledby="results"><div class="results-heading"><h2 id="results" tabindex="-1">Salonger</h2><span class="sort-note">A–Ö</span></div><div id="salon-list" class="salon-list"></div></section>
+    <div class="search-results">
+      <section id="map-panel" class="map-panel" aria-label="Salongskarta">
+        <div class="map-toolbar"><span>${icon('pin')}Salongskartan</span><button type="button" id="fit-map">Återställ kartvy</button></div>
+        <p id="map-status" class="map-notice" role="status" hidden></p>
+        <div id="map" role="region" aria-label="Karta med salonger"></div>
+        <div class="map-caption"><p id="map-coverage" hidden></p><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Rapportera kartfel ↗</a></div>
+      </section>
+      <section class="directory" aria-labelledby="results">
+        <div class="results-heading"><h2 id="results" tabindex="-1">Salonger</h2></div>
+        <div id="salon-list" class="salon-list"></div>
+      </section>
+    </div>
   </main>
-  <footer class="site-footer"><span></span><span></span></footer>`;
+`;
 
 const search = document.querySelector<HTMLInputElement>('#search')!;
 const list = document.querySelector<HTMLDivElement>('#salon-list')!;
 const count = document.querySelector<HTMLSpanElement>('#result-count')!;
 const mapStatus = document.querySelector<HTMLParagraphElement>('#map-status')!;
+const mapPanel = document.querySelector<HTMLElement>('#map-panel')!;
+const resetButton = document.querySelector<HTMLButtonElement>('#search-form .reset-button')!;
 const activeFilters = { trained: false, diploma: false, retailer: false };
 const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
 let salons: Salon[] = [];
@@ -73,25 +90,38 @@ function educationDetails(salon: Salon) {
   }
   return `<p class="education">${escape(statement.replace(/^Enligt nätverkssidan: gått utbildning i /i, 'Utbildning i '))}</p>`;
 }
-function peopleDetails(salon: Salon) {
-  const people = (salon.people ?? []).map(person => {
+function peopleDetails(salon: Salon, showLabel = false) {
+  const people = salon.people ?? [];
+  const entries = people.map(person => {
     const educations = (person.educations ?? []).map(text => text.trim()).filter(Boolean);
     return `${person.name.trim() ? `<span class="person-name">${escape(person.name)}</span>` : ''}${educations.length ? `<span class="person-education">${educations.map(escape).join(', ')}</span>` : ''}`;
   }).filter(Boolean);
-  return people.length ? `<div class="people">${people.map(person => `<p>${person}</p>`).join('')}</div>` : '';
+  if (!entries.length) return '';
+  const namedCount = showLabel ? people.filter(person => person.name.trim()).length : 0;
+  const label = namedCount ? `<p class="people-label">${namedCount === 1 ? 'Kontaktperson:' : 'Kontaktpersoner:'}</p>` : '';
+  return `<div class="people">${label}${entries.map(person => `<p>${person}</p>`).join('')}</div>`;
 }
-function contactLinks(salon: Salon) {
-  const links: string[] = [];
+function contactLinks(salon: Salon, emphasize = false) {
+  const links: { href?: string; text: string; className?: string; external?: boolean }[] = [];
   const booking = safeWebUrl(salon.contact.bookingUrl);
   const website = safeWebUrl(salon.contact.website);
-  if (booking) links.push(`<a class="booking-link" href="${escape(booking)}" target="_blank" rel="noopener noreferrer">Boka tid ↗</a>`);
-  if (website) links.push(`<a href="${escape(website)}" target="_blank" rel="noopener noreferrer">Webbplats ↗</a>`);
+  if (booking) links.push({ href: booking, text: 'Boka tid ↗', className: 'booking-link', external: true });
+  if (website) links.push({ href: website, text: 'Webbplats ↗', external: true });
   const { email, phone } = salon.contact;
-  if (email && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) links.push(`<a href="mailto:${escape(encodeURIComponent(email))}">E-post</a>`);
+  if (email && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) links.push({ href: `mailto:${encodeURIComponent(email)}`, text: 'E-post' });
   if (phone) phone.split(/\s+eller\s+|;/).map(number => number.trim()).filter(Boolean).forEach(number => {
-    links.push(/^[+\d()\s-]+$/.test(number) ? `<a href="tel:${escape(number.replace(/[^+\d]/g, ''))}">${escape(number)}</a>` : `<span>${escape(number)}</span>`);
+    const digits = number.replace(/[^+\d]/g, '');
+    const href = /^\+?\d+$/.test(digits) && /^[+\d()\s-]+$/.test(number) ? `tel:${digits}` : undefined;
+    links.push({ href, text: number });
   });
-  return links.length ? `<div class="contact-links">${links.join('')}</div>` : '';
+  const primary = emphasize ? links.find(link => link.className === 'booking-link' || link.href?.startsWith('tel:')) : undefined;
+  const ordered = primary ? [primary, ...links.filter(link => link !== primary)] : links;
+  return ordered.length ? `<div class="contact-links">${ordered.map(link => {
+    if (!link.href) return `<span>${escape(link.text)}</span>`;
+    const isPrimary = link === primary;
+    const label = isPrimary && link.href.startsWith('tel:') ? `Ring ${link.text}` : link.text;
+    return `<a class="${[link.className, isPrimary && 'primary-contact'].filter(Boolean).join(' ')}" href="${escape(link.href)}"${link.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escape(label)}</a>`;
+  }).join('')}</div>` : '';
 }
 function card(salon: Salon) {
   const article = document.createElement('article');
@@ -100,7 +130,18 @@ function card(salon: Salon) {
   const location = [salon.city, salon.country && salon.country !== 'Sverige' ? salon.country : null].filter(Boolean).join(' · ');
   const streetAddress = address(salon);
   const services = (salon.services ?? []).map(text => text.trim()).filter(Boolean);
-  article.innerHTML = `<div class="salon-identity"><h3>${escape(salon.name)}</h3>${location ? `<p class="city">${escape(location)}</p>` : ''}${streetAddress ? `<p class="address">${escape(streetAddress)}</p>` : ''}${retailerBadge(salon)}</div><div class="salon-details">${peopleDetails(salon)}${qualificationBadge(salon)}${educationDetails(salon)}${services.length ? `<p class="services">${services.map(escape).join(' · ')}</p>` : ''}</div><div class="salon-contact">${contactLinks(salon)}${salon.coordinates ? `<button type="button" class="on-map" aria-label="Visa ${escape(salon.name)} på kartan">${icon('pin')}Visa på kartan</button>` : ''}</div>`;
+  const mapButton = salon.coordinates
+    ? `<button type="button" class="on-map" aria-label="Visa ${escape(salon.name)} på kartan">${icon('pin')}Visa på kartan</button>`
+    : '';
+  const serviceDetails = services.length ? `<p class="services">${services.map(escape).join(' · ')}</p>` : '';
+  article.innerHTML = `
+    <div class="salon-identity">
+      <h3>${escape(salon.name)}</h3>
+      ${location ? `<p class="city">${escape(location)}</p>` : ''}
+      ${streetAddress ? `<p class="address">${escape(streetAddress)}</p>` : ''}
+    </div>
+    <div class="salon-contact">${contactLinks(salon, true)}${mapButton}</div>
+    <div class="salon-details">${qualificationBadge(salon)}${educationDetails(salon)}${retailerBadge(salon)}${peopleDetails(salon, true)}${serviceDetails}</div>`;
   article.querySelector('button')?.addEventListener('click', () => selectSalon(salon.id, true));
   return article;
 }
@@ -113,7 +154,11 @@ function selectSalon(id: string, openMap: boolean) {
       // Finish the move before calculating popup neighbours at the new zoom.
       map.setView(marker.getLatLng(), 13, { animate: false });
       openSalonPopup(salonById(id)!, marker);
-      document.querySelector('.map-panel')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      map.getContainer().focus({ preventScroll: true });
+    }
+    const mapTop = mapPanel.getBoundingClientRect().top;
+    if (mapTop < 0 || mapTop > innerHeight / 2) {
+      mapPanel.scrollIntoView({ block: 'start' });
     }
   }
 }
@@ -146,7 +191,7 @@ function openSalonPopup(salon: Salon, marker: L.Marker) {
   L.popup({ maxHeight: 340, minWidth: 220 }).setLatLng(marker.getLatLng()).setContent(popup).openOn(map);
 }
 function fitResults() {
-  if (!map) return;
+  if (!map || !map.getContainer().offsetWidth) return;
   map.invalidateSize();
   const locations = results.flatMap(salon => salon.coordinates ? [L.latLng(salon.coordinates.lat, salon.coordinates.lng)] : []);
   // An active initial fit animation can otherwise swallow a quick list selection.
@@ -171,7 +216,10 @@ function renderMarkers() {
 function render() {
   results = filterSalons(salons, { search: search.value, education: '', daikon: '', ...activeFilters });
   selectedId = null;
-  count.textContent = `${results.length} av ${salons.length} salonger`;
+  resetButton.hidden = !search.value && !Object.values(activeFilters).some(Boolean);
+  count.textContent = results.length === salons.length
+    ? `${salons.length} ${salons.length === 1 ? 'salong' : 'salonger'}`
+    : `${results.length} av ${salons.length} salonger`;
   const missingCoordinates = results.filter(salon => !salon.coordinates).length;
   const coverage = document.querySelector<HTMLParagraphElement>('#map-coverage')!;
   coverage.hidden = missingCoordinates === 0;
@@ -188,6 +236,7 @@ function reset() {
   activeFilters.trained = activeFilters.diploma = activeFilters.retailer = false;
   filterButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
   render();
+  search.focus();
 }
 filterButtons.forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.filter as keyof typeof activeFilters;
@@ -210,21 +259,21 @@ async function initMap() {
     const config = await fetchJson('map-config.json');
     if (typeof config.tileUrl !== 'string' || !config.tileUrl.startsWith('https://') || typeof config.attribution !== 'string'
       || !Number.isInteger(config.maxZoom) || config.maxZoom < 5 || config.maxZoom > 22) throw new Error('Ogiltig kartkonfiguration.');
-    map = L.map('map', { scrollWheelZoom: true, minZoom: 3, zoomControl: false, zoomSnap: 0.25 }).fitBounds(swedenBounds, { padding: [16, 16] });
+    map = L.map('map', { scrollWheelZoom: false, minZoom: 3, zoomControl: false, zoomSnap: 0.25 }).setView([62, 16], 4);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.tileLayer(config.tileUrl, { attribution: config.attribution, maxZoom: config.maxZoom }).on('tileerror', () => {
       mapStatus.hidden = false;
-      mapStatus.textContent = 'Kartbakgrunden kunde inte läsas in. Salongerna finns i listan nedan.';
+      mapStatus.textContent = 'Kartbakgrunden kunde inte läsas in. Salongerna finns i listan.';
     }).addTo(map);
     markerLayer = L.layerGroup().addTo(map);
     renderMarkers(); fitResults();
     new ResizeObserver(() => {
       map?.invalidateSize();
       if (!selectedId) fitResults();
-    }).observe(document.querySelector('#map')!);
+    }).observe(map.getContainer());
   } catch (error) {
     mapStatus.hidden = false;
-    mapStatus.textContent = 'Kartan kunde inte starta. Du kan söka i listan nedan.';
+    mapStatus.textContent = 'Kartan kunde inte starta. Salongerna finns i listan.';
     console.error(error);
   }
 }

@@ -11,10 +11,7 @@
 .salon-card .source-label{font-size:12px}
 .search-panel{display:block;width:100%;max-width:560px;margin:18px auto 14px;padding:15px;border:1px solid var(--line);border-radius:7px;background:#fffdf9}
 .search-panel .input-wrap{max-width:none}
-.filter-controls{border:0;padding:0;margin:13px 0 0;min-width:0}
-.filter-controls legend{font-size:14px;font-weight:600;padding:0;margin-bottom:7px}
-.filter-groups{display:grid;gap:12px}
-.education-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.filter-groups{display:flex;flex-wrap:wrap;gap:8px}
 .filter-button{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 11px;border:1px solid #d8d1c6;border-radius:18px;background:#faf7f2;text-align:left;font-size:12px;line-height:1.4;min-height:42px;transition:background .15s,border-color .15s,color .15s}
 .filter-button .qualification-symbol{width:23px;height:23px}
 .filter-button .qualification-symbol svg{width:16px;height:16px}
@@ -23,12 +20,6 @@
 .filter-button.retailer[aria-pressed=true]{background:var(--daikon);border-color:var(--daikon);color:#fff}
 .filter-button:hover{border-color:#938777}
 .filter-button:disabled{opacity:.5;cursor:default}
-.filter-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:13px;padding-top:9px;font-size:12px}
-.filter-summary .reset-button{padding:3px 0;font-size:12px}
-.map-status{top:46px}
-@media(min-width:761px){.search-panel{max-width:880px;padding:20px}.filter-groups{gap:16px}.education-options{gap:12px}}
-@media(min-width:1000px){.filter-groups{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:20px}}
-@media(max-width:480px){.search-panel{padding:13px;margin-top:14px}.education-options{grid-template-columns:1fr}.filter-button{width:100%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* Visual direction for the salon directory. */
@@ -42,16 +33,14 @@
 }
 
 .site-header {
-  min-height: 76px;
+  min-height: 64px;
   align-items: center;
 }
 
 .brand { color: var(--ink); }
-.site-header > span { color: var(--ink); font-size: 13px; }
 
 .intro {
-  max-width: 560px;
-  margin: clamp(20px, 3vw, 36px) auto 0;
+  margin: clamp(20px, 3vw, 32px) 0 0;
   padding: 0;
 }
 
@@ -69,35 +58,81 @@
 
 .intro p { color: #675049; font-size: clamp(14px, 2vw, 17px); }
 
-@media (min-width: 761px) {
-  .intro { max-width: 880px; }
+[hidden] { display: none !important; }
+
+.search-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  max-width: none;
+  margin: 18px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
-.search-panel, .map-panel {
-  border-radius: 18px;
+.search-panel input {
+  height: 50px;
+  border-radius: 10px;
   background: var(--paper);
-  box-shadow: 0 8px 24px #5139310d;
+  border-color: var(--accent);
+  font-size: 16px;
 }
+.search-panel .input-wrap svg { top: 16px; }
+.search-panel .reset-button { min-height: 36px; margin-inline-start: auto; color: var(--ink); font-size: 13px; }
 
-.search-panel input { border-radius: 10px; background: #faf3ef; border-color: var(--accent); }
-.filter-controls legend { color: var(--ink); }
+.filter-controls { border: 0; min-width: 0; padding: 0; margin: 0; }
+.filter-controls legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
 .filter-button[aria-pressed=false] { background: #faf3ef; border-color: var(--line); }
 .filter-button[aria-pressed=false]:hover { background: var(--wash); border-color: #9d786c; }
-.filter-summary .reset-button { color: var(--ink); }
 
-#map { background: var(--wash); }
+.search-results { display: grid; align-items: start; gap: 18px; margin-bottom: 32px; }
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-height: 36px;
+}
+.results-heading h2 { font-size: clamp(28px, 3vw, 34px); scroll-margin-top: 12px; }
+#result-count { color: var(--muted); font-size: 13px; }
+.to-directory {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-inline-start: auto;
+  font-size: 13px;
+  color: var(--ink);
+}
 
-.map-toolbar { color: #392721; }
+.map-panel {
+  max-width: none;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--paper);
+}
 
+.map-toolbar { color: var(--ink); font-size: 13px; }
 .map-toolbar > span { font-weight: 600; }
 .map-toolbar button {
-  border: 1px solid #76554b;
-  border-radius: 20px;
-  padding: 4px 9px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 12px;
 }
 .map-toolbar button:hover { background: var(--wash); }
+#map { height: clamp(300px, 52svh, 440px); background: var(--wash); }
+.map-notice { margin: 0; padding: 8px 14px; background: var(--wash); color: var(--ink); font-size: 13px; }
+.map-caption { flex-wrap: wrap; }
+.map-caption p { font-size: 12px; flex-basis: 100%; }
 
-.directory { margin-top: 32px; }
+.directory { margin: 0; min-width: 0; }
 
 .salon-list { display: grid; gap: 12px; border-top: 0; }
 .salon-card, .empty-state {
@@ -105,16 +140,66 @@
   border-radius: 14px;
   background: var(--paper);
 }
+.salon-card { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px; }
 .salon-card h3 {
   color: var(--ink);
   font: 700 24px/1.15 'Cormorant Garamond', Georgia, serif;
 }
 .salon-card.selected { background: var(--wash); box-shadow: inset 4px 0 #9d786c; }
-.salon-card .on-map {
-  padding: 5px 9px;
-  border: 1px solid var(--accent);
-  border-radius: 8px;
+.salon-card .salon-contact { grid-column: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: start; }
+.salon-contact:empty, .salon-details:empty { display: none; }
+.salon-card .contact-links { align-items: center; gap: 3px 14px; }
+.salon-card .contact-links a, .salon-card .on-map {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 14px;
+}
+.salon-card .contact-links a { text-decoration: underline; }
+.salon-card .contact-links .primary-contact {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #faf3ef;
   color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+}
+.salon-card .contact-links .primary-contact:hover { background: var(--wash); text-decoration: underline; }
+.salon-card .on-map {
+  padding: 4px 6px;
+  border-radius: 8px;
+  color: var(--muted);
 }
 .salon-card .on-map:hover { background: var(--wash); }
-.booking-link { color: #80513f; }
+.salon-details {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.salon-details :is(.qualification-badge, .daikon-badge) {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 7px;
+  margin: 3px 0;
+}
+.salon-details .daikon-badge .daikon-symbol { width: 23px; height: 23px; }
+.salon-details .people { margin-top: 8px; }
+.salon-details .people p, .salon-details .person-education { font-size: 13px; }
+.salon-details .people-label { color: var(--ink); font-weight: 600; }
+
+@media (min-width: 900px) {
+  .search-results {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: 20px;
+  }
+  .to-directory { display: none; }
+  .map-panel {
+    grid-area: 1 / 2;
+    position: sticky;
+    top: 16px;
+  }
+  .directory { grid-area: 1 / 1; }
+  #map { height: clamp(370px, 67vh, 650px); }
+}
