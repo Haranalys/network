@@ -17,6 +17,18 @@ Projektet använder Rollups officiella WebAssembly-variant (`@rollup/wasm-node`)
 
 Öppna adressen som Vite skriver ut, normalt **http://127.0.0.1:5173/**. Låt terminalen vara igång. Stoppa med Ctrl+C. `npm.cmd` fungerar även om PowerShell blockerar `npm.ps1`.
 
+### Förhandsvisa teman och inbäddning
+
+| Tema | Hel sida | Inbäddad karta |
+| --- | --- | --- |
+| Standard | [Öppna](http://127.0.0.1:5173/) | [Öppna](http://127.0.0.1:5173/?embed=true) |
+| Hårets underbara värld | [Öppna](http://127.0.0.1:5173/?theme=huv) | [Öppna](http://127.0.0.1:5173/?theme=huv&embed=true) |
+| Neutral | [Öppna](http://127.0.0.1:5173/?theme=neutral) | [Öppna](http://127.0.0.1:5173/?theme=neutral&embed=true) |
+
+Alla varianter läser samma salongsregister, `public/data/salons.json`. Ett okänt `theme`-värde visar standardtemat. Använd den publicerade kartans adress med önskade parametrar i din iframes `src`.
+
+HUV använder lokalt lagrade typsnitt med licensfiler i `public/fonts`. [Playfair Display](https://github.com/google/fonts/tree/main/ofl/playfairdisplay) · [Montserrat](https://github.com/google/fonts/tree/main/ofl/montserrat)
+
 Kontrollera och förhandsvisa produktionsbygget:
 
 ```powershell

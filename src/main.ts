@@ -16,10 +16,19 @@ const retailerIcon = `<svg viewBox="0 0 18 18" aria-hidden="true">
     M3 1.15v5.7h.6c1.5 0 2.25-1 2.25-2.85S5.1 1.15 3.6 1.15Z"/>
 </svg>`;
 const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
+const params = new URLSearchParams(window.location.search);
+const requestedTheme = params.get('theme');
+const theme = requestedTheme === 'huv' || requestedTheme === 'neutral' ? requestedTheme : null;
+if (theme) {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#ffffff');
+}
+if (params.get('embed') === 'true') document.documentElement.dataset.embed = 'true';
+
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
   <a class="skip-link" href="#results">Till salongslistan</a>
-  <header class="site-header"><a class="brand" href="./" aria-label="Frisörnätverkets startsida">Frisörnätverk</a></header>
+  <header class="site-header"><a class="brand" href="${theme ? `?theme=${theme}` : './'}" aria-label="Frisörnätverkets startsida">Frisörnätverk</a></header>
   <main>
     <section class="intro" aria-labelledby="page-title"><h1 id="page-title">Hitta hjälp nära dig</h1><p>Hitta frisörer och behandlare inom vårt Frisörnätverk.</p></section>
 
