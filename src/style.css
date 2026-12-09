@@ -15,6 +15,7 @@
 .filter-button{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 11px;border:1px solid #d8d1c6;border-radius:18px;background:#faf7f2;text-align:left;font-size:12px;line-height:1.4;min-height:42px;transition:background .15s,border-color .15s,color .15s}
 .filter-button .qualification-symbol{width:23px;height:23px}
 .filter-button .qualification-symbol svg{width:16px;height:16px}
+.filter-button .daikon-symbol{background:none;border:0}
 .filter-button.trained[aria-pressed=true]{background:var(--training);border-color:var(--training);color:#fff}
 .filter-button.diploma[aria-pressed=true]{background:var(--diploma);border-color:var(--diploma);color:#fff}
 .filter-button.retailer[aria-pressed=true]{background:var(--daikon);border-color:var(--daikon);color:#fff}
@@ -100,7 +101,13 @@
   gap: 4px 12px;
   min-height: 36px;
 }
+.results-heading {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: 3px;
+}
 .results-heading h2 { font-size: clamp(28px, 3vw, 34px); scroll-margin-top: 12px; }
+.results-heading .sort-note { margin: 0; font-size: 12px; }
 #result-count { color: var(--muted); font-size: 13px; }
 .to-directory {
   display: inline-flex;
@@ -177,14 +184,14 @@
   border-top: 1px solid var(--line);
   padding-top: 8px;
 }
-.salon-details :is(.qualification-badge, .daikon-badge) {
+:is(.salon-details, .salon-popup) :is(.qualification-badge, .daikon-badge) {
   display: grid;
   grid-template-columns: 23px minmax(0, 1fr);
   align-items: center;
   column-gap: 7px;
   margin: 3px 0;
 }
-.salon-details .daikon-badge .daikon-symbol { width: 23px; height: 23px; }
+:is(.salon-details, .salon-popup) .daikon-badge .daikon-symbol { width: 23px; height: 23px; }
 .salon-details .people { margin-top: 8px; }
 .salon-details .people p, .salon-details .person-education { font-size: 13px; }
 .salon-details .people-label { color: var(--ink); font-weight: 600; }

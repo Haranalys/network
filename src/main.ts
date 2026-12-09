@@ -10,6 +10,11 @@ const icons = {
   diploma: '<path d="M6 3h12v12H6zM9 7h6M9 10h4"/><circle cx="15" cy="16" r="3"/><path d="m13 18-1 4 3-2 3 2-1-4"/>',
 };
 const icon = (name: keyof typeof icons) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+const retailerIcon = `<svg viewBox="0 0 18 18" aria-hidden="true">
+  <circle cx="9" cy="9" r="8.25" fill="var(--daikon)" stroke="currentColor" stroke-width="1.5"/>
+  <path transform="translate(5 5)" fill="currentColor" fill-rule="evenodd" d="M.5 .5H3.65C6 .5 7.5 1.85 7.5 4S6 7.5 3.65 7.5H.5v-.65h1V1.15h-1Z
+    M3 1.15v5.7h.6c1.5 0 2.25-1 2.25-2.85S5.1 1.15 3.6 1.15Z"/>
+</svg>`;
 const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
@@ -26,7 +31,7 @@ app.innerHTML = `
         <div class="filter-groups">
           <button type="button" class="filter-button trained" data-filter="trained" aria-pressed="false"><span class="qualification-symbol trained" aria-hidden="true"></span><span>Utbildning i hårbottenproblematik</span></button>
           <button type="button" class="filter-button diploma" data-filter="diploma" aria-pressed="false"><span class="qualification-symbol diploma" aria-hidden="true">${icon('diploma')}</span><span>Diplomerad i hårbottenproblematik</span></button>
-          <button type="button" class="filter-button retailer" data-filter="retailer" aria-pressed="false"><span class="daikon-symbol" aria-hidden="true"><span>D</span></span><span>Återförsäljare DAIKON</span></button>
+          <button type="button" class="filter-button retailer" data-filter="retailer" aria-pressed="false"><span class="daikon-symbol" aria-hidden="true">${retailerIcon}</span><span>Återförsäljare DAIKON</span></button>
         </div>
       </fieldset>
       <div class="results-toolbar">
@@ -43,7 +48,10 @@ app.innerHTML = `
         <div class="map-caption"><p id="map-coverage" hidden></p><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Rapportera kartfel ↗</a></div>
       </section>
       <section class="directory" aria-labelledby="results">
-        <div class="results-heading"><h2 id="results" tabindex="-1">Salonger</h2></div>
+        <div class="results-heading">
+          <h2 id="results" tabindex="-1">Salonger</h2>
+          <p class="sort-note">I alfabetisk ordning</p>
+        </div>
         <div id="salon-list" class="salon-list"></div>
       </section>
     </div>
