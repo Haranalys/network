@@ -4,6 +4,7 @@ import './style.css';
 import { educationSymbol, filterSalons, hasDaikonBadge, parseSalons, safeWebUrl } from './data';
 import type { Salon } from './data';
 
+const basicTrainingLabel = 'Grundutbildning i hårbottenproblematik';
 const icons = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   pin: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -38,8 +39,10 @@ app.innerHTML = `
       <fieldset class="filter-controls">
         <legend>Filter</legend>
         <div class="filter-groups">
-          <button type="button" class="filter-button trained" data-filter="trained" aria-pressed="false"><span class="qualification-symbol trained" aria-hidden="true"></span><span>Utbildning i hårbottenproblematik</span></button>
+          <button type="button" class="filter-button trained" data-filter="trained" aria-pressed="false"><span class="qualification-symbol trained" aria-hidden="true"></span><span>${basicTrainingLabel}</span></button>
           <button type="button" class="filter-button diploma" data-filter="diploma" aria-pressed="false"><span class="qualification-symbol diploma" aria-hidden="true">${icon('diploma')}</span><span>Diplomerad i hårbottenproblematik</span></button>
+          <button type="button" class="filter-button" data-filter="scalpCertified" aria-pressed="false">Certifierad i hårbottenproblematik</button>
+          <button type="button" class="filter-button" data-filter="haranalysApp" aria-pressed="false">Håranalys-appen</button>
           <button type="button" class="filter-button retailer" data-filter="retailer" aria-pressed="false"><span class="daikon-symbol" aria-hidden="true">${retailerIcon}</span><span>Återförsäljare DAIKON</span></button>
         </div>
       </fieldset>
@@ -73,7 +76,8 @@ const count = document.querySelector<HTMLSpanElement>('#result-count')!;
 const mapStatus = document.querySelector<HTMLParagraphElement>('#map-status')!;
 const mapPanel = document.querySelector<HTMLElement>('#map-panel')!;
 const resetButton = document.querySelector<HTMLButtonElement>('#search-form .reset-button')!;
-const activeFilters = { trained: false, diploma: false, retailer: false };
+const defaultFilters = { trained: false, diploma: false, retailer: false, haranalysApp: false, scalpCertified: false };
+let activeFilters = { ...defaultFilters };
 const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
 let salons: Salon[] = [];
 let results: Salon[] = [];
@@ -97,13 +101,13 @@ function qualificationSymbol(salon: Salon, withRetailer = false) {
 function qualificationBadge(salon: Salon) {
   const kind = educationSymbol(salon);
   if (kind === 'neutral') return '';
-  return `<span class="qualification-badge">${qualificationSymbol(salon)}${kind === 'diploma' ? 'Diplomerad i hårbottenproblematik' : 'Utbildning i hårbottenproblematik'}</span>`;
+  return `<span class="qualification-badge">${qualificationSymbol(salon)}${kind === 'diploma' ? 'Diplomerad i hårbottenproblematik' : basicTrainingLabel}</span>`;
 }
 function educationDetails(salon: Salon) {
   const statement = salon.legacy?.educationStatement?.trim();
   if (!statement || educationSymbol(salon) === 'trained') return '';
   if (/h[åa]rbottenproblematik/i.test(statement)) {
-    return '<span class="qualification-badge"><span class="qualification-symbol trained" aria-hidden="true"></span>Utbildning i hårbottenproblematik</span>';
+    return `<span class="qualification-badge"><span class="qualification-symbol trained" aria-hidden="true"></span>${basicTrainingLabel}</span>`;
   }
   return `<p class="education">${escape(statement.replace(/^Enligt nätverkssidan: gått utbildning i /i, 'Utbildning i '))}</p>`;
 }
@@ -250,7 +254,7 @@ function render() {
 }
 function reset() {
   search.value = '';
-  activeFilters.trained = activeFilters.diploma = activeFilters.retailer = false;
+  activeFilters = { ...defaultFilters };
   filterButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
   render();
   search.focus();

@@ -23,6 +23,8 @@ export interface Salon {
   people: { name: string; educations: string[] | null }[] | null;
   services: string[] | null;
   daikonRetailer: boolean | null;
+  haranalysApp?: boolean | null;
+  scalpCertified?: boolean | null;
   contact: { website: string | null; bookingUrl: string | null; email: string | null; phone: string | null };
 }
 
@@ -33,6 +35,8 @@ export interface Filters {
   trained?: boolean;
   diploma?: boolean;
   retailer?: boolean;
+  haranalysApp?: boolean;
+  scalpCertified?: boolean;
 }
 // A confirmed current "no" overrides an older positive symbol. Unknown stays unknown in the register.
 export function hasDaikonBadge(salon: Salon): boolean {
@@ -53,6 +57,8 @@ export function filterSalons(salons: Salon[], filters: Filters): Salon[] {
       && (!filters.trained || qualification !== 'neutral')
       && (!filters.diploma || qualification === 'diploma')
       && (!filters.retailer || hasDaikonBadge(salon))
+      && (!filters.haranalysApp || salon.haranalysApp === true)
+      && (!filters.scalpCertified || salon.scalpCertified === true)
       && (!filters.education || (filters.education === 'legacy:diploma' ? salon.legacy?.diplomaSymbol === true
         : filters.education === 'legacy:education' ? !!salon.legacy?.educationStatement
           : (salon.people ?? []).some(person => person.educations?.includes(filters.education))))
@@ -87,6 +93,7 @@ export function parseSalons(value: unknown): Salon[] {
       || !nullableText(entry.legacy.educationStatement))) return fail();
     if (![entry.city, entry.address, entry.postalCode].every(nullableText) || !textList(entry.services)) return fail();
     if (entry.daikonRetailer != null && entry.daikonRetailer !== '' && typeof entry.daikonRetailer !== 'boolean') return fail();
+    if (![entry.haranalysApp, entry.scalpCertified].every(value => value == null || typeof value === 'boolean')) return fail();
     if (entry.coordinates != null && (!record(entry.coordinates)
       || typeof entry.coordinates.lat !== 'number' || !Number.isFinite(entry.coordinates.lat) || Math.abs(entry.coordinates.lat) > 90
       || typeof entry.coordinates.lng !== 'number' || !Number.isFinite(entry.coordinates.lng) || Math.abs(entry.coordinates.lng) > 180)) return fail();

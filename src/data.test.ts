@@ -33,6 +33,19 @@ describe('Excel-import och sökning', () => {
     expect(apply(false, false, true)).toEqual(['diploma']);
     expect(filterSalons(salons, { search: '', education: '', daikon: '', diploma: true, retailer: true })).toHaveLength(13);
   });
+  it('matchar appanvändning och certifiering endast vid positiv registeruppgift', () => {
+    const base = salons[0];
+    const data = parseSalons([
+      { ...base, id: 'app', haranalysApp: true, scalpCertified: false },
+      { ...base, id: 'certified', haranalysApp: null, scalpCertified: true },
+      { ...base, id: 'both', haranalysApp: true, scalpCertified: true },
+      { ...base, id: 'unknown' },
+    ]);
+    const filters = { search: '', education: '', daikon: '' };
+    expect(filterSalons(data, { ...filters, haranalysApp: true }).map(salon => salon.id)).toEqual(['app', 'both']);
+    expect(filterSalons(data, { ...filters, scalpCertified: true }).map(salon => salon.id)).toEqual(['certified', 'both']);
+    expect(filterSalons(data, { ...filters, haranalysApp: true, scalpCertified: true }).map(salon => salon.id)).toEqual(['both']);
+  });
   it('visar endast positiv återförsäljarmärkning och låter aktuellt nej gå före äldre symbol', () => {
     expect(salons.filter(hasDaikonBadge)).toHaveLength(13);
     const marked = salons.find(salon => salon.legacy?.daikonSymbol === true)!;

@@ -90,7 +90,7 @@ test('mobilen visar kartan över listan och datorn visar dem bredvid varandra', 
     await expect(page.locator('#result-count')).toHaveText('1 av 42 salonger');
     await expect(page.locator('.salon-card .primary-contact')).toHaveAttribute('href', 'tel:018102888');
     await expect(page.locator('.salon-card .people-label')).toHaveText('Kontaktpersoner:');
-    await expect(page.locator('.filter-controls button')).toHaveCount(3);
+    await expect(page.locator('.filter-controls button')).toHaveCount(5);
     for (const filter of await page.locator('.filter-controls button').all()) await expect(filter).toBeVisible();
     await expect(page.locator('#map')).toBeInViewport();
     const mapBounds = (await page.locator('.map-panel').boundingBox())!;
@@ -111,7 +111,7 @@ test('mobilen visar kartan över listan och datorn visar dem bredvid varandra', 
 test('filterknappar fungerar med tangentbord, kombineras och återställs med Rensa alla', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.salon-card')).toHaveCount(42);
-  const trained = page.getByRole('button', { name: 'Utbildning i hårbottenproblematik', exact: true });
+  const trained = page.getByRole('button', { name: 'Grundutbildning i hårbottenproblematik', exact: true });
   const diploma = page.getByRole('button', { name: 'Diplomerad i hårbottenproblematik', exact: true });
   const retailer = page.getByRole('button', { name: 'Återförsäljare DAIKON', exact: true });
   await expect(page.locator('#result-count')).toHaveText('42 salonger');
@@ -154,6 +154,16 @@ test('filterknappar fungerar med tangentbord, kombineras och återställs med Re
   await expect(page.locator('#result-count')).toHaveText('42 salonger');
   await expect(page.getByRole('searchbox')).toHaveValue('');
   for (const button of [trained, diploma, retailer]) await expect(button).toHaveAttribute('aria-pressed', 'false');
+  for (const name of ['Håranalys-appen', 'Certifierad i hårbottenproblematik']) {
+    const button = page.getByRole('button', { name, exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByText('Inga salonger hittades')).toBeVisible();
+    await expect(page.locator('.leaflet-marker-icon')).toHaveCount(0);
+    await page.locator('.empty-state').getByRole('button', { name: 'Rensa alla' }).click();
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.salon-card')).toHaveCount(42);
+  }
 });
 
 test('utbildningssymboler, D-tillägg och helt överlappande markörer går att välja', async ({ page }) => {
@@ -177,7 +187,8 @@ test('utbildningssymboler, D-tillägg och helt överlappande markörer går att 
   await expect(unknown).toHaveText('Tomma fält Testort Visa på kartan');
   await expect(unknown.locator('.salon-details')).toBeHidden();
   await expect(page.locator('[data-id="positive"] .people-label')).toHaveText('Kontaktperson:');
-  const trained = page.getByRole('button', { name: 'Utbildning i hårbottenproblematik', exact: true });
+  const trained = page.getByRole('button', { name: 'Grundutbildning i hårbottenproblematik', exact: true });
+  await expect(page.locator('[data-id="no"] .qualification-badge')).toHaveText('Grundutbildning i hårbottenproblematik');
   await trained.click();
   await expect(page.locator('.salon-card')).toHaveCount(2);
   await trained.click();

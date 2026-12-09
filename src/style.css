@@ -30,6 +30,7 @@
 .filter-button .qualification-symbol{width:23px;height:23px}
 .filter-button .qualification-symbol svg{width:16px;height:16px}
 .filter-button .daikon-symbol{background:none;border:0}
+.filter-button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff}
 .filter-button.trained[aria-pressed=true]{background:var(--training);border-color:var(--training);color:#fff}
 .filter-button.diploma[aria-pressed=true]{background:var(--diploma);border-color:var(--diploma);color:#fff}
 .filter-button.retailer[aria-pressed=true]{background:var(--daikon);border-color:var(--daikon);color:#fff}
