@@ -29,10 +29,34 @@
 .filter-button{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 11px;border:1px solid #d8d1c6;border-radius:18px;background:#faf7f2;text-align:left;font-size:12px;line-height:1.4;min-height:42px;transition:background .15s,border-color .15s,color .15s}
 .filter-button .qualification-symbol{width:23px;height:23px}
 .filter-button .qualification-symbol svg{width:16px;height:16px}
+.qualification-symbol.certified {
+  background: #541c35;
+  border-color: #e8ba6e;
+  color: #ffe1a3;
+}
+.qualification-symbol.certified svg { width: 75%; height: 75%; }
+.filter-button.certified, .certified-badge { font-weight: 700; }
+.app-symbol {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #d5ab64;
+  border-radius: 6px;
+  background: #141210;
+  color: #f2ce85;
+  font: bold 16px/1 Georgia, serif;
+  box-shadow: 0 1px 3px #372f2d30;
+}
+.app-symbol::before { content: 'H'; }
+.marker-app { position: absolute; top: -4px; right: -7px; display: flex; }
+.marker-app .app-symbol { width: 17px; height: 17px; border-radius: 4px; font-size: 12px; }
 .filter-button .daikon-symbol{background:none;border:0}
 .filter-button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff}
 .filter-button.trained[aria-pressed=true]{background:var(--training);border-color:var(--training);color:#fff}
 .filter-button.diploma[aria-pressed=true]{background:var(--diploma);border-color:var(--diploma);color:#fff}
+.filter-button.certified[aria-pressed=true]{background:#541c35;border-color:#541c35;color:#fff}
 .filter-button.retailer[aria-pressed=true]{background:var(--daikon);border-color:var(--daikon);color:#fff}
 .filter-button:hover{border-color:#938777}
 .filter-button:disabled{opacity:.5;cursor:default}

@@ -5,12 +5,17 @@ import { educationSymbol, filterSalons, hasDaikonBadge, parseSalons, safeWebUrl 
 import type { Salon } from './data';
 
 const basicTrainingLabel = 'Grundutbildning i hårbottenproblematik';
+const diplomaLabel = 'Diplomerad i hårbottenproblematik';
+const certifiedLabel = 'Certifierad i hårbottenproblematik';
+const appLabel = 'Håranalys-appen';
 const icons = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   pin: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   diploma: '<path d="M6 3h12v12H6zM9 7h6M9 10h4"/><circle cx="15" cy="16" r="3"/><path d="m13 18-1 4 3-2 3 2-1-4"/>',
+  certified: '<path d="M12 2.5 20 6v5c0 4.5-3.1 8-8 10.5C7.1 19 4 15.5 4 11V6Z"/><path fill="currentColor" stroke="none" d="m12 6.5 1.5 3.1 3.5.5-2.5 2.5.6 3.4-3.1-1.6L8.9 16l.6-3.4L7 10.1l3.5-.5Z"/>',
 };
 const icon = (name: keyof typeof icons) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+const appSymbol = '<span class="app-symbol" aria-hidden="true"></span>';
 const retailerIcon = `<svg viewBox="0 0 18 18" aria-hidden="true">
   <circle cx="9" cy="9" r="8.25" fill="var(--daikon)" stroke="currentColor" stroke-width="1.5"/>
   <path transform="translate(5 5)" fill="currentColor" fill-rule="evenodd" d="M.5 .5H3.65C6 .5 7.5 1.85 7.5 4S6 7.5 3.65 7.5H.5v-.65h1V1.15h-1Z
@@ -39,10 +44,10 @@ app.innerHTML = `
       <fieldset class="filter-controls">
         <legend>Filter</legend>
         <div class="filter-groups">
-          <button type="button" class="filter-button trained" data-filter="trained" aria-pressed="false"><span class="qualification-symbol trained" aria-hidden="true"></span><span>${basicTrainingLabel}</span></button>
-          <button type="button" class="filter-button diploma" data-filter="diploma" aria-pressed="false"><span class="qualification-symbol diploma" aria-hidden="true">${icon('diploma')}</span><span>Diplomerad i hårbottenproblematik</span></button>
-          <button type="button" class="filter-button" data-filter="scalpCertified" aria-pressed="false">Certifierad i hårbottenproblematik</button>
-          <button type="button" class="filter-button" data-filter="haranalysApp" aria-pressed="false">Håranalys-appen</button>
+          <button type="button" class="filter-button trained" data-filter="trained" aria-pressed="false">${qualificationSymbol('trained')}<span>${basicTrainingLabel}</span></button>
+          <button type="button" class="filter-button diploma" data-filter="diploma" aria-pressed="false">${qualificationSymbol('diploma')}<span>${diplomaLabel}</span></button>
+          <button type="button" class="filter-button certified" data-filter="scalpCertified" aria-pressed="false">${qualificationSymbol('certified')}<span>${certifiedLabel}</span></button>
+          <button type="button" class="filter-button" data-filter="haranalysApp" aria-pressed="false">${appSymbol}<span>${appLabel}</span></button>
           <button type="button" class="filter-button retailer" data-filter="retailer" aria-pressed="false"><span class="daikon-symbol" aria-hidden="true">${retailerIcon}</span><span>Återförsäljare DAIKON</span></button>
         </div>
       </fieldset>
@@ -94,22 +99,29 @@ function retailerBadge(salon: Salon) {
   if (!hasDaikonBadge(salon)) return '';
   return `<span class="daikon-badge"><i class="daikon-symbol" aria-hidden="true"><span>D</span></i>Återförsäljare DAIKON</span>`;
 }
-function qualificationSymbol(salon: Salon, withRetailer = false) {
-  const kind = educationSymbol(salon);
-  return `<span class="qualification-symbol ${kind}" aria-hidden="true">${kind === 'diploma' ? icon('diploma') : ''}${withRetailer && hasDaikonBadge(salon) ? '<i class="daikon-symbol marker-daikon"><span>D</span></i>' : ''}</span>`;
+function qualificationSymbol(kind: ReturnType<typeof educationSymbol> | 'certified', markerBadges = '') {
+  const artwork = kind === 'diploma' || kind === 'certified' ? icon(kind) : '';
+  return `<span class="qualification-symbol ${kind}" aria-hidden="true">${artwork}${markerBadges}</span>`;
 }
 function qualificationBadge(salon: Salon) {
   const kind = educationSymbol(salon);
   if (kind === 'neutral') return '';
-  return `<span class="qualification-badge">${qualificationSymbol(salon)}${kind === 'diploma' ? 'Diplomerad i hårbottenproblematik' : basicTrainingLabel}</span>`;
+  return `<span class="qualification-badge">${qualificationSymbol(kind)}${kind === 'diploma' ? diplomaLabel : basicTrainingLabel}</span>`;
 }
 function educationDetails(salon: Salon) {
   const statement = salon.legacy?.educationStatement?.trim();
   if (!statement || educationSymbol(salon) === 'trained') return '';
   if (/h[åa]rbottenproblematik/i.test(statement)) {
-    return `<span class="qualification-badge"><span class="qualification-symbol trained" aria-hidden="true"></span>${basicTrainingLabel}</span>`;
+    return `<span class="qualification-badge">${qualificationSymbol('trained')}${basicTrainingLabel}</span>`;
   }
   return `<p class="education">${escape(statement.replace(/^Enligt nätverkssidan: gått utbildning i /i, 'Utbildning i '))}</p>`;
+}
+function salonBadges(salon: Salon) {
+  const certified = salon.scalpCertified === true
+    ? `<span class="qualification-badge certified-badge">${qualificationSymbol('certified')}${certifiedLabel}</span>` : '';
+  const app = salon.haranalysApp === true
+    ? `<span class="qualification-badge">${appSymbol}${appLabel}</span>` : '';
+  return `${certified}${qualificationBadge(salon)}${educationDetails(salon)}${app}${retailerBadge(salon)}`;
 }
 function peopleDetails(salon: Salon, showLabel = false) {
   const people = salon.people ?? [];
@@ -162,7 +174,7 @@ function card(salon: Salon) {
       ${streetAddress ? `<p class="address">${escape(streetAddress)}</p>` : ''}
     </div>
     <div class="salon-contact">${contactLinks(salon, true)}${mapButton}</div>
-    <div class="salon-details">${qualificationBadge(salon)}${educationDetails(salon)}${retailerBadge(salon)}${peopleDetails(salon, true)}${serviceDetails}</div>`;
+    <div class="salon-details">${salonBadges(salon)}${peopleDetails(salon, true)}${serviceDetails}</div>`;
   article.querySelector('button')?.addEventListener('click', () => selectSalon(salon.id, true));
   return article;
 }
@@ -189,7 +201,7 @@ function openSalonPopup(salon: Salon, marker: L.Marker) {
   const popup = document.createElement('div');
   popup.className = 'salon-popup';
   const location = address(salon) || [salon.city, salon.country].filter(Boolean).join(', ');
-  popup.innerHTML = `<h3>${escape(salon.name)}</h3>${location ? `<p>${escape(location)}</p>` : ''}${peopleDetails(salon)}${qualificationBadge(salon)}${educationDetails(salon)}${retailerBadge(salon)}${contactLinks(salon)}`;
+  popup.innerHTML = `<h3>${escape(salon.name)}</h3>${location ? `<p>${escape(location)}</p>` : ''}${peopleDetails(salon)}${salonBadges(salon)}${contactLinks(salon)}`;
   const point = map.latLngToContainerPoint(marker.getLatLng());
   const neighbours = results.filter(other => other.id !== salon.id && other.coordinates
     && point.distanceTo(map!.latLngToContainerPoint([other.coordinates.lat, other.coordinates.lng])) < 44);
@@ -225,9 +237,17 @@ function renderMarkers() {
   if (!map || !markerLayer) return;
   results.forEach(salon => {
     if (!salon.coordinates) return;
+    const education = educationSymbol(salon);
+    const certified = salon.scalpCertified === true;
+    const usesApp = salon.haranalysApp === true;
+    const retailer = hasDaikonBadge(salon);
+    const app = usesApp ? `<span class="marker-app">${appSymbol}</span>` : '';
+    const daikon = retailer ? '<i class="daikon-symbol marker-daikon"><span>D</span></i>' : '';
+    const title = [salon.name, certified && certifiedLabel, education === 'diploma' && diplomaLabel,
+      usesApp && appLabel, retailer && 'Återförsäljare DAIKON'].filter(Boolean).join(' · ');
     const marker = L.marker([salon.coordinates.lat, salon.coordinates.lng], {
-      icon: L.divIcon({ className: 'salon-marker-wrap', html: qualificationSymbol(salon, true), iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -18] }),
-      title: `${salon.name}${educationSymbol(salon) === 'diploma' ? ' · Diplomerad i hårbottenproblematik' : ''}${hasDaikonBadge(salon) ? ' · Återförsäljare DAIKON' : ''}`,
+      icon: L.divIcon({ className: 'salon-marker-wrap', html: qualificationSymbol(certified ? 'certified' : education, app + daikon), iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -18] }),
+      title,
       alt: [salon.name, salon.city].filter(Boolean).join(', '),
     });
     marker.on('click', () => { selectSalon(salon.id, false); openSalonPopup(salon, marker); }).addTo(markerLayer!);

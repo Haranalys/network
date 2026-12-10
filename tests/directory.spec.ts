@@ -166,6 +166,45 @@ test('filterknappar fungerar med tangentbord, kombineras och återställs med Re
   }
 });
 
+test('certifiering och Håranalys-appen har symboler i filter, lista och karta', async ({ page }) => {
+  const base = { isDemo: true, city: 'Testort', address: null, people: null, services: null, contact: null };
+  await page.route('**/data/salons.json', route => route.fulfill({ json: [
+    { ...base, id: 'expert', name: 'Certifierad salong', coordinates: { lat: 59.3, lng: 18 },
+      scalpCertified: true, haranalysApp: true, daikonRetailer: true,
+      legacy: { diplomaSymbol: true, daikonSymbol: null, educationStatement: null } },
+    { ...base, id: 'app-only', name: 'Salong med appen', coordinates: { lat: 57.7, lng: 12 },
+      scalpCertified: false, haranalysApp: true },
+    { ...base, id: 'unmarked', name: 'Salong utan appen', coordinates: { lat: 60, lng: 15 },
+      haranalysApp: false },
+  ] }));
+  await page.goto('/');
+
+  const certified = page.getByRole('button', { name: 'Certifierad i hårbottenproblematik', exact: true });
+  const app = page.getByRole('button', { name: 'Håranalys-appen', exact: true });
+  await expect(certified.locator('.qualification-symbol.certified svg')).toBeVisible();
+  await expect(app.locator('.app-symbol')).toBeVisible();
+  await expect(page.locator('.salon-card .app-symbol')).toHaveCount(2);
+  await expect(page.locator('.salon-card .certified-badge')).toHaveCount(1);
+
+  await app.click();
+  await expect(page.locator('.salon-card')).toHaveCount(2);
+  await certified.click();
+  const cards = page.locator('.salon-card');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.locator('.qualification-badge').first()).toHaveText('Certifierad i hårbottenproblematik');
+  await expect(cards.locator('.qualification-symbol.diploma')).toBeVisible();
+
+  const marker = page.locator('.leaflet-marker-icon');
+  await expect(marker).toHaveCount(1);
+  await expect(marker.locator('.qualification-symbol.certified')).toBeVisible();
+  await expect(marker.locator('.marker-app .app-symbol')).toBeVisible();
+  await expect(marker.locator('.marker-daikon')).toBeVisible();
+  await cards.getByRole('button', { name: 'Visa Certifierad salong på kartan' }).click();
+  const popup = page.locator('.leaflet-popup');
+  await expect(popup.locator('.certified-badge')).toHaveText('Certifierad i hårbottenproblematik');
+  await expect(popup.locator('.qualification-badge').filter({ hasText: 'Håranalys-appen' }).locator('.app-symbol')).toBeVisible();
+});
+
 test('utbildningssymboler, D-tillägg och helt överlappande markörer går att välja', async ({ page }) => {
   // Syntetiska positioner enbart i testsvaret, aldrig i salongsregistret.
   const base = { isDemo: true, city: 'Testort', address: null, people: null, services: null, contact: null };
