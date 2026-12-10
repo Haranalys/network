@@ -30,12 +30,11 @@
 .filter-button .qualification-symbol{width:23px;height:23px}
 .filter-button .qualification-symbol svg{width:16px;height:16px}
 .qualification-symbol.certified {
-  background: #541c35;
-  border-color: #e8ba6e;
-  color: #ffe1a3;
+  background: #f2d69b;
+  border-color: #fff;
+  color: #624618;
 }
 .qualification-symbol.certified svg { width: 75%; height: 75%; }
-.filter-button.certified, .certified-badge { font-weight: 700; }
 .app-symbol {
   display: inline-grid;
   place-items: center;
