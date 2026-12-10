@@ -1,6 +1,6 @@
-# Håranalys frisörnätverk
+# Hårets underbara värld frisörnätverk
 
-Salongskartan hjälper dig att hitta frisörer och behandlare i Håranalys frisörnätverk nära dig. Du kan söka efter en ort, se vilka salonger som finns där och hitta kontakt- eller bokningsuppgifter.
+Salongskartan hjälper dig att hitta frisörer och behandlare i vårt frisörnätverk nära dig. Du kan söka efter en ort, se vilka salonger som finns där och hitta kontakt- eller bokningsuppgifter.
 
 ## Öppna kartan
 
