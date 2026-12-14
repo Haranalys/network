@@ -166,11 +166,17 @@ test('filterknappar fungerar med tangentbord, kombineras och återställs med Re
   await expect(essenza).toHaveCount(1);
   await expect(essenza.locator('.qualification-badge').filter({ has: page.locator('.qualification-symbol.trained') }))
     .toHaveText('Grundutbildning i hårbottenproblematik');
+  await expect(essenza.locator('.qualification-badge .diploma')).toBeVisible();
+  await expect(essenza.locator('.people')).toHaveText(/Kontaktperson:\s*Martina$/);
   await expect(essenza).toContainText('Vallare Walls gata 22, 703 81 Örebro');
-  await expect(essenza.getByRole('link', { name: 'E-post' })).toHaveAttribute('href', 'mailto:essenzaclinicheadspa%40outlook.com');
+  const booking = essenza.getByRole('link', { name: 'Boka tid ↗', exact: true });
+  await expect(booking).toHaveClass(/primary-contact/);
+  await expect(booking).toHaveAttribute('href', 'https://www.bokadirekt.se/places/essenza-clinic-head-spa-134443');
+  await expect(essenza.getByRole('link', { name: 'E-post' })).toHaveCount(0);
   await essenza.getByRole('button', { name: 'Visa Essenza clinic & head spa på kartan' }).click();
   await expect(page.locator('.salon-popup h3')).toHaveText('Essenza clinic & head spa');
   await expect(page.locator('.salon-popup .qualification-badge .trained')).toBeVisible();
+  await expect(page.locator('.salon-popup .people')).toHaveText('Martina');
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(1);
   const certified = page.getByRole('button', { name: 'Certifierad i hårbottenproblematik', exact: true });
   await certified.click();

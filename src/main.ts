@@ -130,7 +130,10 @@ function salonBadges(salon: Salon) {
 function peopleDetails(salon: Salon, showLabel = false) {
   const people = salon.people ?? [];
   const entries = people.map(person => {
-    const educations = (person.educations ?? []).map(text => text.trim()).filter(Boolean);
+    const educations = (person.educations ?? [])
+      .filter(text => text !== basicTrainingLabel && text !== diplomaLabel)
+      .map(text => text.trim())
+      .filter(Boolean);
     return `${person.name.trim() ? `<span class="person-name">${escape(person.name)}</span>` : ''}${educations.length ? `<span class="person-education">${educations.map(escape).join(', ')}</span>` : ''}`;
   }).filter(Boolean);
   if (!entries.length) return '';
