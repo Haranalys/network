@@ -2896,5 +2896,49 @@
         "reviewedOn": "2026-11-17"
       }
     ]
+  },
+  {
+    "id": "HA-043",
+    "isDemo": false,
+    "isPreliminary": false,
+    "name": "Essenza clinic & head spa",
+    "city": "Örebro",
+    "country": "Sverige",
+    "address": "Vallare Walls gata 22",
+    "postalCode": "703 81",
+    "originalAddress": "Vallare Walls gata 22, 703 81 Örebro",
+    "coordinates": {
+      "lat": 59.2832,
+      "lng": 15.2411
+    },
+    "position": {
+      "precision": "approximate",
+      "method": "published-business-point",
+      "source": {
+        "provider": "Bokadirekt",
+        "url": "https://www.bokadirekt.se/places/essenza-clinic-head-spa-134443",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-14",
+      "reviewNote": "Bokadirekts verksamhetspunkt för salongen på den angivna adressen. Entrén är inte separat verifierad."
+    },
+    "people": [
+      {
+        "name": "Martina",
+        "educations": [
+          "Grundutbildning i hårbottenproblematik",
+          "Diplomerad i hårbottenproblematik"
+        ]
+      }
+    ],
+    "services": null,
+    "daikonRetailer": true,
+    "haranalysApp": true,
+    "contact": {
+      "website": null,
+      "bookingUrl": null,
+      "email": "essenzaclinicheadspa@outlook.com",
+      "phone": null
+    }
   }
 ]

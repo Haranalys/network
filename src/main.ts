@@ -1,11 +1,10 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './style.css';
-import { educationSymbol, filterSalons, hasDaikonBadge, parseSalons, safeWebUrl } from './data';
+import { diplomaLabel, educationSymbol, filterSalons, hasDaikonBadge, parseSalons, safeWebUrl } from './data';
 import type { Salon } from './data';
 
 const basicTrainingLabel = 'Grundutbildning i hårbottenproblematik';
-const diplomaLabel = 'Diplomerad i hårbottenproblematik';
 const certifiedLabel = 'Certifierad i hårbottenproblematik';
 const appLabel = 'Håranalys-appen';
 const icons = {
@@ -109,12 +108,17 @@ function qualificationBadge(salon: Salon) {
   return `<span class="qualification-badge">${qualificationSymbol(kind)}${kind === 'diploma' ? diplomaLabel : basicTrainingLabel}</span>`;
 }
 function educationDetails(salon: Salon) {
+  if (educationSymbol(salon) === 'trained') return '';
   const statement = salon.legacy?.educationStatement?.trim();
-  if (!statement || educationSymbol(salon) === 'trained') return '';
-  if (/h[åa]rbottenproblematik/i.test(statement)) {
-    return `<span class="qualification-badge">${qualificationSymbol('trained')}${basicTrainingLabel}</span>`;
-  }
-  return `<p class="education">${escape(statement.replace(/^Enligt nätverkssidan: gått utbildning i /i, 'Utbildning i '))}</p>`;
+  const legacyTraining = statement && /h[åa]rbottenproblematik/i.test(statement);
+  const personalTraining = salon.people?.some(person => person.educations?.includes(basicTrainingLabel));
+  const badge = legacyTraining || personalTraining
+    ? `<span class="qualification-badge">${qualificationSymbol('trained')}${basicTrainingLabel}</span>`
+    : '';
+  const details = statement && !legacyTraining
+    ? `<p class="education">${escape(statement.replace(/^Enligt nätverkssidan: gått utbildning i /i, 'Utbildning i '))}</p>`
+    : '';
+  return badge + details;
 }
 function salonBadges(salon: Salon) {
   const certified = salon.scalpCertified === true

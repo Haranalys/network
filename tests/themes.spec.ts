@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import registry from '../public/data/salons.json' with { type: 'json' };
 
+import { educationSymbol, parseSalons } from '../src/data';
+
 const palettes = {
   default: { page: '#f7f0eb', card: '#fffcfa', heading: '#513931', text: '#372f2d', line: '#ded0c8', fonts: ['Arial', 'Cormorant Garamond'] },
   huv: { page: '#ffffff', card: '#f7f7f7', heading: '#192b70', text: '#333333', line: '#dddddd', fonts: ['Montserrat', 'Playfair Display'] },
@@ -15,7 +17,7 @@ const variants = [
 const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(channel => parseInt(channel, 16)).join(', ')})`;
 const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jf5sAAAAASUVORK5CYII=', 'base64');
 const positionedCount = registry.filter(salon => salon.coordinates).length;
-const diplomaCount = registry.filter(salon => salon.legacy.diplomaSymbol).length;
+const diplomaCount = parseSalons(registry).filter(salon => educationSymbol(salon) === 'diploma').length;
 
 for (const { requested, palette } of variants) {
   for (const embed of [false, true]) {

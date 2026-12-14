@@ -1,9 +1,13 @@
 import { test, expect } from '@playwright/test';
 import registry from '../public/data/salons.json' with { type: 'json' };
 import mapCorrections from '../scripts/map-corrections.json' with { type: 'json' };
-const positionedCount = registry.filter(salon => salon.coordinates).length;
-const diplomaPositionedCount = registry.filter(salon => salon.coordinates && salon.legacy.diplomaSymbol).length;
-const combinedPositionedCount = registry.filter(salon => salon.coordinates && salon.legacy.diplomaSymbol && salon.legacy.daikonSymbol).length;
+import { educationSymbol, hasDaikonBadge, parseSalons } from '../src/data';
+
+const salons = parseSalons(registry);
+const positionedCount = salons.filter(salon => salon.coordinates).length;
+const diplomaSalons = salons.filter(salon => educationSymbol(salon) === 'diploma');
+const diplomaPositionedCount = diplomaSalons.filter(salon => salon.coordinates).length;
+const combinedPositionedCount = diplomaSalons.filter(salon => salon.coordinates && hasDaikonBadge(salon)).length;
 
 test('granskade salonger och en tidigare fungerande salong väljer rätt markör från listan', async ({ page }) => {
   test.setTimeout(120_000);
@@ -12,8 +16,8 @@ test('granskade salonger och en tidigare fungerande salong väljer rätt markör
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.locator('.salon-card')).toHaveCount(42);
-    await expect(page.locator('.leaflet-marker-icon')).toHaveCount(42);
+    await expect(page.locator('.salon-card')).toHaveCount(registry.length);
+    await expect(page.locator('.leaflet-marker-icon')).toHaveCount(positionedCount);
     for (const id of ['HA-002', ...mapCorrections.map(c => c.id)]) {
       await page.goto('/');
       const salon = registry.find(s => s.id === id)!;
@@ -51,13 +55,13 @@ test('kompakt register visar bara positiva DAIKON-markeringar och söker i alla 
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Hitta hjälp nära dig' })).toBeVisible();
-  await expect(page.locator('.salon-card')).toHaveCount(42);
-  await expect(page.locator('.salon-card .daikon-badge')).toHaveCount(13);
+  await expect(page.locator('.salon-card')).toHaveCount(registry.length);
+  await expect(page.locator('.salon-card .daikon-badge')).toHaveCount(14);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(positionedCount);
   await expect(page.locator('.search-panel')).toBeVisible();
   await expect(page.locator('.symbol-legend')).toHaveCount(0);
-  await expect(page.locator('.salon-card .qualification-badge .diploma')).toHaveCount(31);
-  await expect(page.locator('.salon-card .qualification-badge .trained')).toHaveCount(42);
+  await expect(page.locator('.salon-card .qualification-badge .diploma')).toHaveCount(diplomaSalons.length);
+  await expect(page.locator('.salon-card .qualification-badge .trained')).toHaveCount(43);
   await expect(page.locator('select')).toHaveCount(0);
   await expect(page.getByText(/uppgift saknas|säljer inte DAIKON|så läser du kartan/i)).toHaveCount(0);
   await page.getByRole('searchbox').fill('Pia Heikkila');
@@ -75,7 +79,7 @@ test('kompakt register visar bara positiva DAIKON-markeringar och söker i alla 
   await page.getByRole('searchbox').fill('finns-inte');
   await expect(page.getByText('Inga salonger hittades')).toBeVisible();
   await page.locator('.empty-state button').click();
-  await expect(page.locator('.salon-card')).toHaveCount(42);
+  await expect(page.locator('.salon-card')).toHaveCount(registry.length);
   expect(errors).toEqual([]);
 });
 
@@ -83,11 +87,11 @@ test('mobilen visar kartan över listan och datorn visar dem bredvid varandra', 
   for (const width of [1280, 390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
-    await expect(page.locator('.salon-card')).toHaveCount(42);
+    await expect(page.locator('.salon-card')).toHaveCount(registry.length);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.getByRole('searchbox').fill('Uppsala');
     await expect(page.locator('.salon-card')).toHaveCount(1);
-    await expect(page.locator('#result-count')).toHaveText('1 av 42 salonger');
+    await expect(page.locator('#result-count')).toHaveText(`1 av ${registry.length} salonger`);
     await expect(page.locator('.salon-card .primary-contact')).toHaveAttribute('href', 'tel:018102888');
     await expect(page.locator('.salon-card .people-label')).toHaveText('Kontaktpersoner:');
     await expect(page.locator('.filter-controls button')).toHaveCount(5);
@@ -110,60 +114,73 @@ test('mobilen visar kartan över listan och datorn visar dem bredvid varandra', 
 
 test('filterknappar fungerar med tangentbord, kombineras och återställs med Rensa alla', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.salon-card')).toHaveCount(42);
+  await expect(page.locator('.salon-card')).toHaveCount(registry.length);
   const trained = page.getByRole('button', { name: 'Grundutbildning i hårbottenproblematik', exact: true });
   const diploma = page.getByRole('button', { name: 'Diplomerad i hårbottenproblematik', exact: true });
   const retailer = page.getByRole('button', { name: 'Återförsäljare DAIKON', exact: true });
-  await expect(page.locator('#result-count')).toHaveText('42 salonger');
+  await expect(page.locator('#result-count')).toHaveText(`${registry.length} salonger`);
   await expect(trained).toBeVisible();
   await trained.click();
   await expect(trained).toHaveAttribute('aria-pressed', 'true');
   await diploma.focus();
   await page.keyboard.press('Enter');
   await expect(diploma).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.salon-card')).toHaveCount(31);
+  await expect(page.locator('.salon-card')).toHaveCount(diplomaSalons.length);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(diplomaPositionedCount);
   await retailer.focus();
   await page.keyboard.press('Space');
   await expect(retailer).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.salon-card')).toHaveCount(13);
+  await expect(page.locator('.salon-card')).toHaveCount(combinedPositionedCount);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(combinedPositionedCount);
-  await expect(page.locator('#result-count')).toHaveText('13 av 42 salonger');
+  await expect(page.locator('#result-count')).toHaveText(`${combinedPositionedCount} av ${registry.length} salonger`);
   await retailer.click();
   await expect(retailer).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('#result-count')).toHaveText('31 av 42 salonger');
-  await expect(page.locator('.salon-card')).toHaveCount(31);
+  await expect(page.locator('#result-count')).toHaveText(`${diplomaSalons.length} av ${registry.length} salonger`);
+  await expect(page.locator('.salon-card')).toHaveCount(diplomaSalons.length);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(diplomaPositionedCount);
   await diploma.click();
-  await expect(page.locator('.salon-card')).toHaveCount(42);
+  await expect(page.locator('.salon-card')).toHaveCount(registry.length);
   await diploma.click();
-  await expect(page.locator('.salon-card')).toHaveCount(31);
+  await expect(page.locator('.salon-card')).toHaveCount(diplomaSalons.length);
   await page.getByRole('searchbox').fill('Pia');
   await expect(page.getByText('Inga salonger hittades')).toBeVisible();
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(0);
   await page.locator('.empty-state').getByRole('button', { name: 'Rensa alla' }).click();
-  await expect(page.locator('.salon-card')).toHaveCount(42);
+  await expect(page.locator('.salon-card')).toHaveCount(registry.length);
   await expect(page.getByRole('searchbox')).toHaveValue('');
   for (const button of [trained, diploma, retailer]) await expect(button).toHaveAttribute('aria-pressed', 'false');
   await diploma.click();
   await retailer.click();
   await page.getByRole('searchbox').fill('Göteborg');
   await page.locator('.search-panel').getByRole('button', { name: 'Rensa alla' }).click();
-  await expect(page.locator('.salon-card')).toHaveCount(42);
+  await expect(page.locator('.salon-card')).toHaveCount(registry.length);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(positionedCount);
-  await expect(page.locator('#result-count')).toHaveText('42 salonger');
+  await expect(page.locator('#result-count')).toHaveText(`${registry.length} salonger`);
   await expect(page.getByRole('searchbox')).toHaveValue('');
   for (const button of [trained, diploma, retailer]) await expect(button).toHaveAttribute('aria-pressed', 'false');
-  for (const name of ['Håranalys-appen', 'Certifierad i hårbottenproblematik']) {
-    const button = page.getByRole('button', { name, exact: true });
-    await button.click();
-    await expect(button).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByText('Inga salonger hittades')).toBeVisible();
-    await expect(page.locator('.leaflet-marker-icon')).toHaveCount(0);
-    await page.locator('.empty-state').getByRole('button', { name: 'Rensa alla' }).click();
-    await expect(button).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('.salon-card')).toHaveCount(42);
-  }
+  const app = page.getByRole('button', { name: 'Håranalys-appen', exact: true });
+  await app.click();
+  await expect(app).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('searchbox').fill('Martina Örebro');
+  const essenza = page.locator('.salon-card');
+  await expect(essenza).toHaveCount(1);
+  await expect(essenza.locator('.qualification-badge').filter({ has: page.locator('.qualification-symbol.trained') }))
+    .toHaveText('Grundutbildning i hårbottenproblematik');
+  await expect(essenza).toContainText('Vallare Walls gata 22, 703 81 Örebro');
+  await expect(essenza.getByRole('link', { name: 'E-post' })).toHaveAttribute('href', 'mailto:essenzaclinicheadspa%40outlook.com');
+  await essenza.getByRole('button', { name: 'Visa Essenza clinic & head spa på kartan' }).click();
+  await expect(page.locator('.salon-popup h3')).toHaveText('Essenza clinic & head spa');
+  await expect(page.locator('.salon-popup .qualification-badge .trained')).toBeVisible();
+  await expect(page.locator('.leaflet-marker-icon')).toHaveCount(1);
+  const certified = page.getByRole('button', { name: 'Certifierad i hårbottenproblematik', exact: true });
+  await certified.click();
+  await expect(certified).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Inga salonger hittades')).toBeVisible();
+  await expect(page.locator('.leaflet-marker-icon')).toHaveCount(0);
+  await page.locator('.empty-state').getByRole('button', { name: 'Rensa alla' }).click();
+  await expect(app).toHaveAttribute('aria-pressed', 'false');
+  await expect(certified).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.salon-card')).toHaveCount(registry.length);
 });
 
 test('certifiering och Håranalys-appen har symboler i filter, lista och karta', async ({ page }) => {

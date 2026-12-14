@@ -42,9 +42,11 @@ export interface Filters {
 export function hasDaikonBadge(salon: Salon): boolean {
   return salon.daikonRetailer === true || (salon.daikonRetailer !== false && salon.legacy?.daikonSymbol === true);
 }
+export const diplomaLabel = 'Diplomerad i hårbottenproblematik';
 export function educationSymbol(salon: Salon): 'diploma' | 'trained' | 'neutral' {
-  if (salon.legacy?.diplomaSymbol === true) return 'diploma';
-  const education = [salon.legacy?.educationStatement, ...(salon.people ?? []).flatMap(person => person.educations ?? [])].join(' ');
+  const personalEducations = (salon.people ?? []).flatMap(person => person.educations ?? []);
+  if (salon.legacy?.diplomaSymbol === true || personalEducations.includes(diplomaLabel)) return 'diploma';
+  const education = [salon.legacy?.educationStatement, ...personalEducations].join(' ');
   return /h[åa]rbottenproblematik/i.test(education) ? 'trained' : 'neutral';
 }
 export const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('sv').trim();
