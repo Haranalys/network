@@ -162,15 +162,14 @@ function contactLinks(salon: Salon, emphasize = false) {
   if (phone) phone.split(/\s+eller\s+|;/).map(number => number.trim()).filter(Boolean).forEach(number => {
     const digits = number.replace(/[^+\d]/g, '');
     const href = /^\+?\d+$/.test(digits) && /^[+\d()\s-]+$/.test(number) ? `tel:${digits}` : undefined;
-    links.push({ href, text: number });
+    links.push({ href, text: `Tel: ${number}` });
   });
-  const primary = emphasize ? links.find(link => link.className === 'booking-link' || link.href?.startsWith('tel:')) : undefined;
+  const primary = emphasize ? links.find(link => link.href) : undefined;
   const ordered = primary ? [primary, ...links.filter(link => link !== primary)] : links;
   return ordered.length ? `<div class="contact-links">${ordered.map(link => {
     if (!link.href) return `<span>${escape(link.text)}</span>`;
     const isPrimary = link === primary;
-    const label = isPrimary && link.href.startsWith('tel:') ? `Ring ${link.text}` : link.text;
-    return `<a class="${[link.className, isPrimary && 'primary-contact'].filter(Boolean).join(' ')}" href="${escape(link.href)}"${link.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escape(label)}</a>`;
+    return `<a class="${[link.className, isPrimary && 'primary-contact'].filter(Boolean).join(' ')}" href="${escape(link.href)}"${link.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escape(link.text)}</a>`;
   }).join('')}</div>` : '';
 }
 function card(salon: Salon) {

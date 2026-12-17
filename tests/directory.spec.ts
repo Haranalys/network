@@ -94,7 +94,8 @@ test('mobilen visar kartan över listan och datorn visar dem bredvid varandra', 
     await page.getByRole('searchbox').fill('Uppsala');
     await expect(page.locator('.salon-card')).toHaveCount(1);
     await expect(page.locator('#result-count')).toHaveText(`1 av ${registry.length} salonger`);
-    await expect(page.locator('.salon-card .primary-contact')).toHaveAttribute('href', 'tel:018102888');
+    await expect(page.locator('.salon-card .primary-contact')).toHaveText('Webbplats ↗');
+    await expect(page.locator('.salon-card a[href="tel:018102888"]')).toBeVisible();
     await expect(page.locator('.salon-card .people-label')).toHaveText('Kontaktpersoner:');
     await expect(page.locator('.filter-controls button')).toHaveCount(5);
     for (const filter of await page.locator('.filter-controls button').all()) await expect(filter).toBeVisible();
@@ -111,6 +112,18 @@ test('mobilen visar kartan över listan och datorn visar dem bredvid varandra', 
       await expect(page.getByRole('heading', { name: 'Choices Uppsala' })).toBeInViewport();
       await expect(page.getByRole('searchbox')).toHaveValue('Uppsala');
     }
+  }
+});
+
+test('salongskort prioriterar bokning, webbplats, e-post och sist telefon', async ({ page }) => {
+  await page.goto('/?theme=huv');
+  for (const [id, label] of [
+    ['HA-009', 'Boka tid ↗'], ['HA-026', 'Webbplats ↗'], ['HA-003', 'Webbplats ↗'],
+    ['HA-016', 'E-post'], ['HA-030', /^Tel: /],
+  ] as const) {
+    const card = page.locator(`.salon-card[data-id="${id}"]`);
+    await expect(card.locator('.primary-contact')).toHaveText(label);
+    await expect(card.locator('a[href^="tel:"]')).toHaveText(/^Tel: \d/);
   }
 });
 
