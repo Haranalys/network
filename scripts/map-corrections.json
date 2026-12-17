@@ -411,5 +411,44 @@
       "reviewedOn": "2026-11-25",
       "reviewNote": "Mottagningens adress bekräftas av verksamhetens egen kontaktsida. Adresspunkt enligt användarens koordinater 2026-11-25; separat entré har inte antagits."
     }
+  },
+  {
+    "id": "HA-005",
+    "expected": {
+      "name": "Hårservice",
+      "address": "Algatan 1",
+      "postalCode": "134 40",
+      "city": "Gustavsberg",
+      "country": "Sverige",
+      "originalAddress": "Algatan 1, 134 40 Gustavsberg"
+    },
+    "updates": {
+      "name": "Pia’s Hår & Harmoni",
+      "address": "Odelbergs väg 9A",
+      "postalCode": "134 46",
+      "originalAddress": "Odelbergs väg 9A, 134 46 Gustavsberg",
+      "contact": {
+        "website": null,
+        "bookingUrl": "https://boka.timma.se/piasharharmoni",
+        "email": "piaheikkilaab@gmail.com",
+        "phone": "08-570 343 07"
+      },
+      "notes": "Namn, adress och kontaktuppgifter uppdaterade enligt användarunderlag 2026-12-17."
+    },
+    "coordinates": {
+      "lat": 59.324528,
+      "lng": 18.383177
+    },
+    "position": {
+      "precision": "exact",
+      "method": "reviewed-address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/stockholms%2Bl%C3%A4n/gustavsberg/odelbergs%2Bv%C3%A4g%2B9a/omr%C3%A5de/1010100409",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för Odelbergs väg 9A i Gustavsberg. Entrén är inte separat verifierad."
+    }
   }
 ]

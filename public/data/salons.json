@@ -291,28 +291,22 @@
     "id": "HA-005",
     "isDemo": false,
     "isPreliminary": true,
-    "name": "Hårservice",
+    "name": "Pia’s Hår & Harmoni",
     "city": "Gustavsberg",
     "country": "Sverige",
-    "address": "Algatan 1",
-    "postalCode": "134 40",
-    "originalAddress": "Algatan 1, 134 40 Gustavsberg",
+    "address": "Odelbergs väg 9A",
+    "postalCode": "134 46",
+    "originalAddress": "Odelbergs väg 9A, 134 46 Gustavsberg",
     "coordinates": {
-      "lat": 59.3248742,
-      "lng": 18.385449
+      "lat": 59.324528,
+      "lng": 18.383177
     },
     "geocoding": {
-      "provider": "Nominatim / OpenStreetMap",
+      "provider": "Hitta",
       "status": "address-match",
-      "reason": "Gata, husnummer, land och postnummer (eller ort där postnummer saknas) stämmer. Verksamhet och entré är inte aktualitetskontrollerade.",
-      "query": "Algatan 1, 134 40 Gustavsberg, Sverige",
-      "fetchedAt": "2026-11-17T10:05:10.552Z",
-      "matchedAddress": "Övre Stenhuset, 1, Algatan, Hästhagen, Hålludden, Gustavsberg, Värmdö kommun, Stockholms län, 134 40, Sverige",
-      "osm": {
-        "type": "way",
-        "id": 126443246
-      },
-      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright"
+      "matchedAddress": "Odelbergs väg 9A, 134 46 Gustavsberg",
+      "reason": "Adresspunkt för Odelbergs väg 9A i Gustavsberg. Entrén är inte separat verifierad.",
+      "reviewedOn": "2026-12-17"
     },
     "people": [
       {
@@ -328,16 +322,16 @@
       "educationStatement": "Enligt nätverkssidan: gått utbildning i hårbottenproblematik"
     },
     "contact": {
-      "website": "http://www.bokadirekt.se/places/h%C3%A5rservice-6493",
-      "bookingUrl": "https://www.bokadirekt.se/places/h%C3%A5rservice-6493",
-      "email": null,
-      "phone": "08-570 343 07 eller 070-452 24 15"
+      "website": null,
+      "bookingUrl": "https://boka.timma.se/piasharharmoni",
+      "email": "piaheikkilaab@gmail.com",
+      "phone": "08-570 343 07"
     },
-    "notes": "Salongsnamn från visad bokningslänk. Samma fasta telefon som Hamnsalongerna, annan adress. Kontrollera eventuell koppling.",
+    "notes": "Namn, adress och kontaktuppgifter uppdaterade enligt användarunderlag 2026-12-17.",
     "verification": {
       "status": "Behöver bekräftas",
       "confirmedAt": null,
-      "needsConfirmation": "e-post; utbildning och nivå per person; aktuella tjänster; DAIKON-status; kartkoordinater; bekräftelse av publicerade uppgifter"
+      "needsConfirmation": "utbildning och nivå per person; aktuella tjänster; DAIKON-status; bekräftelse av publicerade uppgifter"
     },
     "source": {
       "file": "Haranalys_salongregister.xlsx",
@@ -346,13 +340,14 @@
     },
     "position": {
       "precision": "exact",
+      "method": "reviewed-address-point",
       "source": {
-        "provider": "Nominatim / OpenStreetMap",
-        "url": "https://www.openstreetmap.org/way/126443246",
-        "licence": "ODbL-1.0; © OpenStreetMap contributors"
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/stockholms%2Bl%C3%A4n/gustavsberg/odelbergs%2Bv%C3%A4g%2B9a/omr%C3%A5de/1010100409",
+        "licence": "Ingen öppen licens angiven"
       },
-      "method": "previously-reviewed-address",
-      "reviewedOn": "2026-11-17"
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för Odelbergs väg 9A i Gustavsberg. Entrén är inte separat verifierad."
     }
   },
   {

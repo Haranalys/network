@@ -107,7 +107,7 @@ ${table(missing)}
 
 ## Särskilda uppgifter att kontrollera
 
-* HA-004 Hamnsalongerna och HA-005 Hårservice har samma fasta telefon men olika adresser. De behålls som två separata poster.
+* HA-004 Hamnsalongerna och HA-005 Pia’s Hår & Harmoni har samma fasta telefon men olika adresser. De behålls som två separata poster.
 * HA-027 Kim Beauty Room: ”Torsgatan 49 2” behöver klarläggas (gatunummer/våning).
 * HA-019 Ekofrisören: källan nämner ingång via Sandgatan 1 och bron Spången. Bekräfta rätt entré.
 * HA-042 Skönhetsmagasinet: Mariehamn ligger i Finland. Webblänken pekar på klipphornanydre.se, samma som HA-041; den är bevarad men bör kontrolleras särskilt.

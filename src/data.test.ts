@@ -65,7 +65,7 @@ describe('Excel-import och sökning', () => {
       const salon = register[index];
       const updates = mapCorrections.find(correction => correction.id === salon.id)?.updates;
       const alexandra = salon.id === 'HA-009';
-      expect(salon.name).toBe(alexandra ? 'Salong Alexandra' : f['Salong / verksamhet']);
+      expect(salon.name).toBe(alexandra ? 'Salong Alexandra' : updates?.name ?? f['Salong / verksamhet']);
       expect(salon.address).toBe(updates?.address ?? f.Gatuadress);
       expect(salon.originalAddress).toBe(updates?.originalAddress ?? f['Adress enligt sidan']);
       expect(salon.postalCode).toBe(updates?.postalCode ?? f.Postnummer);
@@ -73,11 +73,11 @@ describe('Excel-import och sökning', () => {
       expect(salon.country).toBe(f.Land);
       expect(salon.contact).toEqual(alexandra
         ? { website: 'https://www.salongalexandra.se/', bookingUrl: 'https://salongalexandra.valei.com/', email: 'info@salongalexandra.se', phone: f.Telefon }
-        : { website: corrections.find(correction => correction.id === salon.id)?.value ?? f['Webb / social sida'], bookingUrl: f.Bokningslänk, email: f['E-post'], phone: f.Telefon });
+        : updates?.contact ?? { website: corrections.find(correction => correction.id === salon.id)?.value ?? f['Webb / social sida'], bookingUrl: f.Bokningslänk, email: f['E-post'], phone: f.Telefon });
       expect(salon.people?.map(person => person.name) ?? null).toEqual(f['Personer enligt sidan']?.split(/;|\s+och\s+/).map(name => name.trim()) ?? null);
       expect(salon.source?.row).toBe(row);
       if (alexandra) expect(salon.notes).toContain('Headspa Göteborg');
-      else expect(salon.notes).toBe(f['Anmärkning / namnkälla']);
+      else expect(salon.notes).toBe(updates?.notes ?? f['Anmärkning / namnkälla']);
       expect(salon.legacy?.diplomaSymbol).toBe(f['Diplomerad-symbol på sidan'] === 'Finns' ? true : null);
       expect(salon.legacy?.daikonSymbol).toBe(f['DAIKON-symbol på sidan'] === 'Finns' ? true : null);
     });
@@ -125,7 +125,10 @@ describe('Excel-import och sökning', () => {
     expect(salons.find(salon => salon.id === 'HA-042')?.contact.website).toBe('https://skonhetsmagasinet.ax/');
     expect(salons.filter(salon => salon.contact.website === 'https://www.klipphornanydre.se/').map(salon => salon.id)).toEqual(['HA-041']);
     expect(salons.filter(salon => salon.position?.precision === 'approximate').every(salon => salon.position?.source.url && salon.position.reviewNote)).toBe(true);
-    for (const old of beforeReview ?? []) if (old.coordinates) expect(salons.find(salon => salon.id === old.id)?.coordinates).toEqual(old.coordinates);
+    for (const old of beforeReview ?? []) if (old.coordinates) {
+      const correction = mapCorrections.find(entry => entry.id === old.id);
+      expect(salons.find(salon => salon.id === old.id)?.coordinates).toEqual(correction?.coordinates ?? old.coordinates);
+    }
   });
   it('låter diplomering ersätta grundsymbolen utan att skapa nya utbildningsnivåer', () => {
     expect(salons.filter(salon => educationSymbol(salon) === 'diploma')).toHaveLength(33);

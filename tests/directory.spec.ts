@@ -68,12 +68,15 @@ test('kompakt register visar bara positiva DAIKON-markeringar och söker i alla 
   await expect(page.getByText(/uppgift saknas|säljer inte DAIKON|så läser du kartan/i)).toHaveCount(0);
   await page.getByRole('searchbox').fill('Pia Heikkila');
   await expect(page.locator('.salon-card')).toHaveCount(1);
-  await expect(page.locator('.salon-card')).toContainText('Hårservice');
+  await expect(page.locator('.salon-card')).toContainText('Pia’s Hår & Harmoni');
+  await expect(page.locator('.salon-card')).toContainText('Odelbergs väg 9A, 134 46 Gustavsberg');
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(1);
   await expect(page.locator('.daikon-badge')).toHaveCount(0);
   await expect(page.locator('.salon-card .primary-contact')).toHaveText('Boka tid ↗');
   await expect(page.locator('a[href="tel:0857034307"]')).toBeVisible();
-  await expect(page.locator('a[href="tel:0704522415"]')).toBeVisible();
+  await expect(page.locator('.salon-card .primary-contact')).toHaveAttribute('href', 'https://boka.timma.se/piasharharmoni');
+  await expect(page.locator('.salon-card a[href^="tel:"]')).toHaveCount(1);
+  await expect(page.locator('.salon-card a[href="mailto:piaheikkilaab%40gmail.com"]')).toBeVisible();
   await page.getByRole('searchbox').fill('Mariehamn');
   await expect(page.locator('.salon-card')).toContainText('Finland');
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(1);
