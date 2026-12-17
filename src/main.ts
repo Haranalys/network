@@ -15,6 +15,7 @@ const icons = {
 };
 const icon = (name: keyof typeof icons) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 const appSymbol = '<span class="app-symbol" aria-hidden="true"></span>';
+const daikonCorner = '<i class="daikon-symbol marker-daikon"><span>D</span></i>';
 const retailerIcon = `<svg viewBox="0 0 18 18" aria-hidden="true">
   <circle cx="9" cy="9" r="8.25" fill="var(--daikon)" stroke="currentColor" stroke-width="1.5"/>
   <path transform="translate(5 5)" fill="currentColor" fill-rule="evenodd" d="M.5 .5H3.65C6 .5 7.5 1.85 7.5 4S6 7.5 3.65 7.5H.5v-.65h1V1.15h-1Z
@@ -61,6 +62,14 @@ app.innerHTML = `
         <div class="map-toolbar"><span>${icon('pin')}Salongskartan</span><button type="button" id="fit-map">Återställ kartvy</button></div>
         <p id="map-status" class="map-notice" role="status" hidden></p>
         <div id="map" role="region" aria-label="Karta med salonger"></div>
+        <div class="symbol-legend" role="group" aria-label="Teckenförklaring">
+          <span>${qualificationSymbol('trained')}Grundutbildad</span>
+          <span>${qualificationSymbol('diploma')}Diplomerad</span>
+          <span>${qualificationSymbol('certified')}Certifierad</span>
+          <span>${appSymbol}Håranalys-appen</span>
+          <span class="legend-retailer">${qualificationSymbol('retailer')}Återförsäljare av DAIKON</span>
+          <span class="legend-note">${qualificationSymbol('trained', daikonCorner)}Ett litet grönt D visar att salongen också är återförsäljare av DAIKON.</span>
+        </div>
         <div class="map-caption"><p id="map-coverage" hidden></p><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Rapportera kartfel ↗</a></div>
       </section>
       <section class="directory" aria-labelledby="results">
@@ -98,8 +107,9 @@ function retailerBadge(salon: Salon) {
   if (!hasDaikonBadge(salon)) return '';
   return `<span class="daikon-badge"><i class="daikon-symbol" aria-hidden="true"><span>D</span></i>Återförsäljare DAIKON</span>`;
 }
-function qualificationSymbol(kind: ReturnType<typeof educationSymbol> | 'certified', markerBadges = '') {
-  const artwork = kind === 'diploma' || kind === 'certified' ? icon(kind) : '';
+function qualificationSymbol(kind: ReturnType<typeof educationSymbol> | 'certified' | 'retailer', markerBadges = '') {
+  const artwork = kind === 'retailer' ? '<span class="daikon-letter">D</span>'
+    : kind === 'diploma' || kind === 'certified' ? icon(kind) : '';
   return `<span class="qualification-symbol ${kind}" aria-hidden="true">${artwork}${markerBadges}</span>`;
 }
 function qualificationBadge(salon: Salon) {
@@ -249,11 +259,12 @@ function renderMarkers() {
     const usesApp = salon.haranalysApp === true;
     const retailer = hasDaikonBadge(salon);
     const app = usesApp ? `<span class="marker-app">${appSymbol}</span>` : '';
-    const daikon = retailer ? '<i class="daikon-symbol marker-daikon"><span>D</span></i>' : '';
+    const kind = certified ? 'certified' : retailer && education === 'neutral' ? 'retailer' : education;
+    const daikon = retailer && kind !== 'retailer' ? daikonCorner : '';
     const title = [salon.name, certified && certifiedLabel, education === 'diploma' && diplomaLabel,
       usesApp && appLabel, retailer && 'Återförsäljare DAIKON'].filter(Boolean).join(' · ');
     const marker = L.marker([salon.coordinates.lat, salon.coordinates.lng], {
-      icon: L.divIcon({ className: 'salon-marker-wrap', html: qualificationSymbol(certified ? 'certified' : education, app + daikon), iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -18] }),
+      icon: L.divIcon({ className: 'salon-marker-wrap', html: qualificationSymbol(kind, app + daikon), iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -18] }),
       title,
       alt: [salon.name, salon.city].filter(Boolean).join(', '),
     });

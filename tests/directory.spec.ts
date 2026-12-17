@@ -56,10 +56,12 @@ test('kompakt register visar bara positiva DAIKON-markeringar och söker i alla 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Hitta hjälp nära dig' })).toBeVisible();
   await expect(page.locator('.salon-card')).toHaveCount(registry.length);
-  await expect(page.locator('.salon-card .daikon-badge')).toHaveCount(14);
+  await expect(page.locator('.salon-card .daikon-badge')).toHaveCount(23);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(positionedCount);
   await expect(page.locator('.search-panel')).toBeVisible();
-  await expect(page.locator('.symbol-legend')).toHaveCount(0);
+  const legend = page.getByRole('group', { name: 'Teckenförklaring' });
+  await expect(legend.locator('.legend-retailer')).toContainText('Återförsäljare av DAIKON');
+  await expect(legend.locator('.legend-note')).toContainText('Ett litet grönt D visar att salongen också är återförsäljare av DAIKON.');
   await expect(page.locator('.salon-card .qualification-badge .diploma')).toHaveCount(diplomaSalons.length);
   await expect(page.locator('.salon-card .qualification-badge .trained')).toHaveCount(43);
   await expect(page.locator('select')).toHaveCount(0);
@@ -133,13 +135,17 @@ test('filterknappar fungerar med tangentbord, kombineras och återställs med Re
   await expect(page.locator('.salon-card')).toHaveCount(combinedPositionedCount);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(combinedPositionedCount);
   await expect(page.locator('#result-count')).toHaveText(`${combinedPositionedCount} av ${registry.length} salonger`);
+  await page.getByRole('searchbox').fill('Lisa Souheil');
+  await expect(page.locator('.salon-card')).toContainText('Haircut by Lina');
+  await expect(page.locator('.leaflet-marker-icon .diploma .marker-daikon')).toHaveCount(1);
+  await page.getByRole('searchbox').clear();
   await retailer.click();
   await expect(retailer).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#result-count')).toHaveText(`${diplomaSalons.length} av ${registry.length} salonger`);
   await expect(page.locator('.salon-card')).toHaveCount(diplomaSalons.length);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(diplomaPositionedCount);
   await diploma.click();
-  await expect(page.locator('.salon-card')).toHaveCount(registry.length);
+  await expect(page.locator('.salon-card')).toHaveCount(salons.filter(salon => educationSymbol(salon) !== 'neutral').length);
   await diploma.click();
   await expect(page.locator('.salon-card')).toHaveCount(diplomaSalons.length);
   await page.getByRole('searchbox').fill('Pia');
@@ -167,7 +173,7 @@ test('filterknappar fungerar med tangentbord, kombineras och återställs med Re
   await expect(essenza.locator('.qualification-badge').filter({ has: page.locator('.qualification-symbol.trained') }))
     .toHaveText('Grundutbildning i hårbottenproblematik');
   await expect(essenza.locator('.qualification-badge .diploma')).toBeVisible();
-  await expect(essenza.locator('.people')).toHaveText(/Kontaktperson:\s*Martina$/);
+  await expect(essenza.locator('.people')).toHaveText(/Kontaktperson:\s*Martina Karlsson$/);
   await expect(essenza).toContainText('Vallare Walls gata 22, 703 81 Örebro');
   const booking = essenza.getByRole('link', { name: 'Boka tid ↗', exact: true });
   await expect(booking).toHaveClass(/primary-contact/);
@@ -176,7 +182,7 @@ test('filterknappar fungerar med tangentbord, kombineras och återställs med Re
   await essenza.getByRole('button', { name: 'Visa Essenza clinic & head spa på kartan' }).click();
   await expect(page.locator('.salon-popup h3')).toHaveText('Essenza clinic & head spa');
   await expect(page.locator('.salon-popup .qualification-badge .trained')).toBeVisible();
-  await expect(page.locator('.salon-popup .people')).toHaveText('Martina');
+  await expect(page.locator('.salon-popup .people')).toHaveText('Martina Karlsson');
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(1);
   const certified = page.getByRole('button', { name: 'Certifierad i hårbottenproblematik', exact: true });
   await certified.click();
@@ -226,6 +232,44 @@ test('certifiering och Håranalys-appen har symboler i filter, lista och karta',
   const popup = page.locator('.leaflet-popup');
   await expect(popup.locator('.certified-badge')).toHaveText('Certifierad i hårbottenproblematik');
   await expect(popup.locator('.qualification-badge').filter({ hasText: 'Håranalys-appen' }).locator('.app-symbol')).toBeVisible();
+});
+
+test('DAIKON visas som huvudmarkör eller hörnsymbol med och utan appen', async ({ page }) => {
+  const examples = [];
+  for (const level of ['neutral', 'trained', 'diploma', 'certified']) {
+    for (const retailer of [false, true]) {
+      for (const app of [false, true]) {
+        const id = `${level}-${retailer}-${app}`;
+        examples.push({
+          id, name: id, isDemo: true, city: 'Testort', address: null, contact: null, services: null,
+          coordinates: { lat: 59 + examples.length / 10, lng: 16 },
+          people: null, scalpCertified: level === 'certified', daikonRetailer: retailer, haranalysApp: app,
+          legacy: { diplomaSymbol: level === 'diploma' ? true : null, daikonSymbol: null,
+            educationStatement: level === 'trained' ? 'Utbildning i hårbottenproblematik' : null },
+          expected: level === 'neutral' && retailer ? 'retailer' : level,
+        });
+      }
+    }
+  }
+  await page.route('**/data/salons.json', route => route.fulfill({ json: examples }));
+  await page.goto('/');
+  for (const salon of examples) {
+    const marker = page.locator(`.leaflet-marker-icon[title^="${salon.id}"] .qualification-symbol`);
+    await expect(marker).toHaveClass(`qualification-symbol ${salon.expected}`);
+    await expect(marker.locator('.marker-app')).toHaveCount(Number(salon.haranalysApp));
+    await expect(marker.locator('.marker-daikon')).toHaveCount(Number(salon.daikonRetailer && salon.expected !== 'retailer'));
+    if (salon.expected === 'retailer') await expect(marker.locator('.daikon-letter')).toHaveText('D');
+  }
+  const main = page.locator('.leaflet-marker-icon .retailer').first();
+  const corner = page.locator('.leaflet-marker-icon .marker-daikon').first();
+  const blue = page.locator('.leaflet-marker-icon .trained').first();
+  const css = (element: HTMLElement | SVGElement, property: string) => getComputedStyle(element).getPropertyValue(property);
+  for (const property of ['width', 'height', 'border', 'box-shadow']) {
+    await expect(main).toHaveCSS(property, await blue.evaluate(css, property));
+  }
+  await expect(main).toHaveCSS('background-color', await corner.evaluate(css, 'background-color'));
+  await expect(main.locator('.daikon-letter')).toHaveCSS('font-family', await corner.evaluate(css, 'font-family'));
+  await expect(main.locator('.daikon-letter')).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
 test('utbildningssymboler, D-tillägg och helt överlappande markörer går att välja', async ({ page }) => {

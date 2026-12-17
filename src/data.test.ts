@@ -31,7 +31,7 @@ describe('Excel-import och sökning', () => {
     expect(apply(false, true, true)).toEqual(['diploma']);
     expect(apply(true, true, true, 'Utbildad')).toEqual([]);
     expect(apply(false, false, true)).toEqual(['diploma']);
-    expect(filterSalons(salons, { search: '', education: '', daikon: '', diploma: true, retailer: true })).toHaveLength(14);
+    expect(filterSalons(salons, { search: '', education: '', daikon: '', diploma: true, retailer: true })).toHaveLength(16);
   });
   it('matchar appanvändning och certifiering endast vid positiv registeruppgift', () => {
     const base = salons[0];
@@ -47,43 +47,46 @@ describe('Excel-import och sökning', () => {
     expect(filterSalons(data, { ...filters, haranalysApp: true, scalpCertified: true }).map(salon => salon.id)).toEqual(['both']);
   });
   it('visar endast positiv återförsäljarmärkning och låter aktuellt nej gå före äldre symbol', () => {
-    expect(salons.filter(hasDaikonBadge)).toHaveLength(14);
+    expect(salons.filter(hasDaikonBadge)).toHaveLength(23);
     const marked = salons.find(salon => salon.legacy?.daikonSymbol === true)!;
     expect(hasDaikonBadge({ ...marked, daikonRetailer: false })).toBe(false);
     expect(hasDaikonBadge({ ...salons[0], daikonRetailer: true })).toBe(true);
     expect(hasDaikonBadge(salons[0])).toBe(false);
   });
-  it('bevarar 42 Excel-poster och lägger till Essenza med ett unikt ID', () => {
-    expect(salons).toHaveLength(43);
-    expect(salons.map(s => s.id)).toEqual(Array.from({ length: 43 }, (_, index) => `HA-${String(index + 1).padStart(3, '0')}`));
+  it('bevarar registerordningen och ger nya salonger unika ID:n', () => {
+    expect(salons.map(s => s.id)).toEqual(Array.from({ length: 51 }, (_, index) => `HA-${String(index + 1).padStart(3, '0')}`));
     expect(salons.filter(s => s.isPreliminary)).toHaveLength(42);
     expect(salons.every(s => !s.isDemo)).toBe(true);
-    expect(salons.filter(s => s.country === 'Sverige')).toHaveLength(42);
+    expect(salons.filter(s => s.country === 'Sverige')).toHaveLength(50);
     expect(salons.filter(s => s.country === 'Finland')).toHaveLength(1);
   });
   it.skipIf(!source)('bevarar namn, personer, adresser och kontaktlänkar exakt mot lokal privat källsnapshot', () => {
     source!.rows.forEach(({ fields: f, row }, index) => {
       const salon = register[index];
       const updates = mapCorrections.find(correction => correction.id === salon.id)?.updates;
-      expect(salon.name).toBe(f['Salong / verksamhet']);
+      const alexandra = salon.id === 'HA-009';
+      expect(salon.name).toBe(alexandra ? 'Salong Alexandra' : f['Salong / verksamhet']);
       expect(salon.address).toBe(updates?.address ?? f.Gatuadress);
       expect(salon.originalAddress).toBe(updates?.originalAddress ?? f['Adress enligt sidan']);
       expect(salon.postalCode).toBe(updates?.postalCode ?? f.Postnummer);
       expect(salon.city).toBe(updates?.city ?? f.Ort);
       expect(salon.country).toBe(f.Land);
-      expect(salon.contact).toEqual({ website: corrections.find(correction => correction.id === salon.id)?.value ?? f['Webb / social sida'], bookingUrl: f.Bokningslänk, email: f['E-post'], phone: f.Telefon });
+      expect(salon.contact).toEqual(alexandra
+        ? { website: 'https://www.salongalexandra.se/', bookingUrl: 'https://salongalexandra.valei.com/', email: 'info@salongalexandra.se', phone: f.Telefon }
+        : { website: corrections.find(correction => correction.id === salon.id)?.value ?? f['Webb / social sida'], bookingUrl: f.Bokningslänk, email: f['E-post'], phone: f.Telefon });
       expect(salon.people?.map(person => person.name) ?? null).toEqual(f['Personer enligt sidan']?.split(/;|\s+och\s+/).map(name => name.trim()) ?? null);
       expect(salon.source?.row).toBe(row);
-      expect(salon.notes).toBe(f['Anmärkning / namnkälla']);
+      if (alexandra) expect(salon.notes).toContain('Headspa Göteborg');
+      else expect(salon.notes).toBe(f['Anmärkning / namnkälla']);
       expect(salon.legacy?.diplomaSymbol).toBe(f['Diplomerad-symbol på sidan'] === 'Finns' ? true : null);
       expect(salon.legacy?.daikonSymbol).toBe(f['DAIKON-symbol på sidan'] === 'Finns' ? true : null);
     });
   });
   it('använder bara dokumenterade adressmatchningar och bevarar övriga okända uppgifter', () => {
-    expect(salons.filter(s => s.coordinates)).toHaveLength(43);
+    expect(salons.filter(s => s.coordinates)).toHaveLength(51);
     expect(salons.filter(s => !s.coordinates)).toHaveLength(0);
-    expect(salons.filter(s => s.position?.precision === 'exact')).toHaveLength(34);
-    expect(salons.filter(s => s.position?.precision === 'approximate')).toHaveLength(9);
+    expect(salons.filter(s => s.position?.precision === 'exact')).toHaveLength(41);
+    expect(salons.filter(s => s.position?.precision === 'approximate')).toHaveLength(10);
     const candidates = geocodingCache || followupCache || photonCache ? [
       ...[...Object.values(geocodingCache ?? {}), ...Object.values(followupCache ?? {})].flatMap(entry => entry.results),
       ...Object.values(photonCache ?? {}).flatMap(entry => entry.features.map(feature => ({ lat: feature.geometry.coordinates[1], lon: feature.geometry.coordinates[0] }))),
@@ -104,14 +107,19 @@ describe('Excel-import och sökning', () => {
       }
     });
     expect(salons.find(s => s.id === 'HA-027')?.originalAddress).toBe('Torsgatan 49 2, 113 37 Stockholm');
-    expect(salons.filter(s => s.isPreliminary).every(s => s.services === null && s.daikonRetailer === null)).toBe(true);
+    expect(salons.filter(s => s.isPreliminary).every(s => s.services === null && s.daikonRetailer === (s.id === 'HA-009' ? true : null))).toBe(true);
     expect(salons.filter(s => s.isPreliminary).every(s => (s.people ?? []).every(p => p.educations === null))).toBe(true);
     expect(filter('', 'legacy:diploma')).toHaveLength(31);
     expect(filter('', 'legacy:education')).toHaveLength(42);
     expect(filter('', '', 'legacy:symbol')).toHaveLength(13);
-    expect(filter('', '', 'unknown')).toHaveLength(42);
+    expect(filter('', '', 'unknown')).toHaveLength(41);
     expect(filter('', '', 'no')).toHaveLength(0);
-    expect(filter('', '', 'yes').map(s => s.id)).toEqual(['HA-043']);
+    expect(filter('', '', 'yes').map(s => s.id)).toEqual(['HA-009', 'HA-043', 'HA-044', 'HA-045', 'HA-046', 'HA-047', 'HA-048', 'HA-049', 'HA-050', 'HA-051']);
+  });
+  it('hittar Lisa Souheil som diplomerad återförsäljare och undviker dubbletter på Vegagatan', () => {
+    expect(filterSalons(salons, { search: 'Lisa Souheil', education: '', daikon: '', diploma: true, retailer: true })
+      .map(s => s.name)).toEqual(['Haircut by Lina']);
+    expect(salons.filter(s => s.address === 'Vegagatan 54').map(s => s.name)).toEqual(['Salong Alexandra']);
   });
   it('rättar Skönhetsmagasinets länk och separerar källa från publik text', () => {
     expect(salons.find(salon => salon.id === 'HA-042')?.contact.website).toBe('https://skonhetsmagasinet.ax/');
@@ -120,7 +128,7 @@ describe('Excel-import och sökning', () => {
     for (const old of beforeReview ?? []) if (old.coordinates) expect(salons.find(salon => salon.id === old.id)?.coordinates).toEqual(old.coordinates);
   });
   it('låter diplomering ersätta grundsymbolen utan att skapa nya utbildningsnivåer', () => {
-    expect(salons.filter(salon => educationSymbol(salon) === 'diploma')).toHaveLength(32);
+    expect(salons.filter(salon => educationSymbol(salon) === 'diploma')).toHaveLength(33);
     expect(salons.filter(salon => educationSymbol(salon) === 'trained')).toHaveLength(11);
     expect(educationSymbol({ ...salons[0], legacy: undefined, people: null })).toBe('neutral');
   });

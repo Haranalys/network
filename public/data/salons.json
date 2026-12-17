@@ -563,7 +563,7 @@
     "id": "HA-009",
     "isDemo": false,
     "isPreliminary": true,
-    "name": "Headspa Göteborg",
+    "name": "Salong Alexandra",
     "city": "Göteborg",
     "country": "Sverige",
     "address": "Vegagatan 54",
@@ -597,23 +597,23 @@
       }
     ],
     "services": null,
-    "daikonRetailer": null,
+    "daikonRetailer": true,
     "legacy": {
       "diplomaSymbol": true,
       "daikonSymbol": null,
       "educationStatement": "Enligt nätverkssidan: gått utbildning i hårbottenproblematik"
     },
     "contact": {
-      "website": "http://www.headspag%C3%B6teborg.se",
-      "bookingUrl": null,
-      "email": null,
+      "website": "https://www.salongalexandra.se/",
+      "bookingUrl": "https://salongalexandra.valei.com/",
+      "email": "info@salongalexandra.se",
       "phone": "031-18 18 34"
     },
-    "notes": "Arbetsnamn från webbadress. Salongsnamn behöver bekräftas.",
+    "notes": "Tidigare arbetsnamn Headspa Göteborg. Adress och telefonnummer stämmer med Salong Alexandra i DAIKON-registret.",
     "verification": {
       "status": "Behöver bekräftas",
       "confirmedAt": null,
-      "needsConfirmation": "e-post; bokningslänk (om sådan finns); utbildning och nivå per person; aktuella tjänster; DAIKON-status; kartkoordinater; bekräftelse av publicerade uppgifter"
+      "needsConfirmation": "utbildning och nivå per person; aktuella tjänster; kartkoordinater; bekräftelse av publicerade uppgifter"
     },
     "source": {
       "file": "Haranalys_salongregister.xlsx",
@@ -2939,6 +2939,293 @@
       "bookingUrl": "https://www.bokadirekt.se/places/essenza-clinic-head-spa-134443",
       "email": null,
       "phone": null
+    }
+  },
+  {
+    "id": "HA-044",
+    "isDemo": false,
+    "isPreliminary": false,
+    "name": "Fiasco",
+    "city": "Stockholm",
+    "country": "Sverige",
+    "address": "Hälsingegatan 5",
+    "postalCode": "113 23",
+    "originalAddress": "Hälsingegatan 5, 113 23 Stockholm",
+    "coordinates": {
+      "lat": 59.34169,
+      "lng": 18.04331
+    },
+    "position": {
+      "precision": "exact",
+      "method": "address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/stockholms%2Bl%C3%A4n/stockholm/h%C3%A4lsingegatan%2B5/omr%C3%A5de/59.34169%3A18.04331",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för gatunumret. Entrén är inte separat verifierad."
+    },
+    "people": null,
+    "services": null,
+    "daikonRetailer": true,
+    "contact": {
+      "website": "https://www.fiasco.se/",
+      "bookingUrl": "https://www.fiasco.se/onlinebokning",
+      "email": "info@fiasco.se",
+      "phone": "08-30 23 23"
+    }
+  },
+  {
+    "id": "HA-045",
+    "isDemo": false,
+    "isPreliminary": false,
+    "name": "Glowence Clinic",
+    "city": "Tullinge",
+    "country": "Sverige",
+    "address": "Kanslivägen 14",
+    "postalCode": "146 37",
+    "originalAddress": "Kanslivägen 14, 146 37 Tullinge",
+    "coordinates": {
+      "lat": 59.18752,
+      "lng": 17.913033
+    },
+    "position": {
+      "precision": "exact",
+      "method": "address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/stockholms%2Bl%C3%A4n/tullinge/kansliv%C3%A4gen%2B14/omr%C3%A5de/1011259468",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för gatunumret. Entrén är inte separat verifierad."
+    },
+    "people": null,
+    "services": null,
+    "daikonRetailer": true,
+    "contact": {
+      "website": "https://glowenceclinic.se/",
+      "bookingUrl": "https://www.bokadirekt.se/places/glowence-clinic-59160",
+      "email": "glowence@outlook.com",
+      "phone": "076-401 82 58"
+    }
+  },
+  {
+    "id": "HA-046",
+    "isDemo": false,
+    "isPreliminary": false,
+    "name": "Head In",
+    "city": "Simrishamn",
+    "country": "Sverige",
+    "address": "Stortorget 5",
+    "postalCode": "272 31",
+    "originalAddress": "Stortorget 5, 272 31 Simrishamn",
+    "coordinates": {
+      "lat": 55.556279420918386,
+      "lng": 14.349391114501154
+    },
+    "position": {
+      "precision": "exact",
+      "method": "address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/sk%C3%A5ne%2Bl%C3%A4n/simrishamn/stortorget%2B5/omr%C3%A5de/55.556279420918386%3A14.349391114501154",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för gatunumret. Entrén är inte separat verifierad."
+    },
+    "people": null,
+    "services": null,
+    "daikonRetailer": true,
+    "contact": {
+      "website": "https://headin.nu/",
+      "bookingUrl": null,
+      "email": "info@headin.nu",
+      "phone": "076-179 08 88"
+    }
+  },
+  {
+    "id": "HA-047",
+    "isDemo": false,
+    "isPreliminary": false,
+    "name": "Kingston Kutz",
+    "city": "Göteborg",
+    "country": "Sverige",
+    "address": "Byfogdegatan 6C",
+    "postalCode": "415 05",
+    "originalAddress": "Byfogdegatan 6C, 415 05 Göteborg",
+    "coordinates": {
+      "lat": 57.72696139491288,
+      "lng": 12.012287856092346
+    },
+    "position": {
+      "precision": "exact",
+      "method": "address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/v%C3%A4stra%2Bg%C3%B6talands%2Bl%C3%A4n/g%C3%B6teborg/byfogdegatan%2B6c/omr%C3%A5de/57.72696139491288%3A12.012287856092346",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för gatunumret. Entrén är inte separat verifierad."
+    },
+    "people": null,
+    "services": null,
+    "daikonRetailer": true,
+    "contact": {
+      "website": "https://www.kingstonkutz.se/sv/",
+      "bookingUrl": null,
+      "email": "barringtonbrown1999@gmail.com",
+      "phone": "076-577 32 87"
+    }
+  },
+  {
+    "id": "HA-048",
+    "isDemo": false,
+    "isPreliminary": false,
+    "name": "Haircut by Lina",
+    "city": "Helsingborg",
+    "country": "Sverige",
+    "address": "Rektorsgatan 24",
+    "postalCode": "254 36",
+    "originalAddress": "Rektorsgatan 24, 254 36 Helsingborg",
+    "coordinates": {
+      "lat": 56.05388,
+      "lng": 12.7019615
+    },
+    "position": {
+      "precision": "exact",
+      "method": "address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/sk%C3%A5ne%2Bl%C3%A4n/helsingborg/rektorsgatan%2B24/omr%C3%A5de/1012813317",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för gatunumret. Entrén är inte separat verifierad."
+    },
+    "people": [
+      {
+        "name": "Lisa Souheil",
+        "educations": [
+          "Diplomerad i hårbottenproblematik"
+        ]
+      }
+    ],
+    "services": null,
+    "daikonRetailer": true,
+    "contact": {
+      "website": null,
+      "bookingUrl": "https://www.bokadirekt.se/places/haircut-by-lina-45338",
+      "email": "lisagodis@hotmail.com",
+      "phone": null
+    }
+  },
+  {
+    "id": "HA-049",
+    "isDemo": false,
+    "isPreliminary": false,
+    "name": "Salon Classique",
+    "city": "Sundbyberg",
+    "country": "Sverige",
+    "address": "Ursviksvägen 14",
+    "postalCode": "172 36",
+    "originalAddress": "Ursviksvägen 14, 172 36 Sundbyberg",
+    "coordinates": {
+      "lat": 59.36782,
+      "lng": 17.960197
+    },
+    "position": {
+      "precision": "exact",
+      "method": "address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/stockholms%2Bl%C3%A4n/sundbyberg/ursviksv%C3%A4gen%2B14/omr%C3%A5de/59.36782%3A17.960197",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för gatunumret. Entrén är inte separat verifierad."
+    },
+    "people": null,
+    "services": null,
+    "daikonRetailer": true,
+    "contact": {
+      "website": "https://salonclassique.se/",
+      "bookingUrl": null,
+      "email": "info@salonclassique.se",
+      "phone": "08-28 23 08"
+    }
+  },
+  {
+    "id": "HA-050",
+    "isDemo": false,
+    "isPreliminary": false,
+    "name": "Salong Maria",
+    "city": "Nyköping",
+    "country": "Sverige",
+    "address": "Östra Storgatan 20",
+    "postalCode": "611 34",
+    "originalAddress": "Östra Storgatan 20, 611 34 Nyköping",
+    "coordinates": {
+      "lat": 58.75466,
+      "lng": 17.015984
+    },
+    "position": {
+      "precision": "approximate",
+      "method": "address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/s%C3%B6dermanlands%2Bl%C3%A4n/nyk%C3%B6ping/%C3%B6stra%2Bstorgatan%2B20b/omr%C3%A5de/58.75466%3A17.015984",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för Östra Storgatan 20B. Bokningssidan anger nummer 20 utan bokstav."
+    },
+    "people": null,
+    "services": null,
+    "daikonRetailer": true,
+    "contact": {
+      "website": null,
+      "bookingUrl": "https://www.bokadirekt.se/places/salong-maria-50572",
+      "email": "mariaenayat@icloud.com",
+      "phone": "0155-21 53 35"
+    }
+  },
+  {
+    "id": "HA-051",
+    "isDemo": false,
+    "isPreliminary": false,
+    "name": "Starlight Salong",
+    "city": "Malmö",
+    "country": "Sverige",
+    "address": "Östra Förstadsgatan 6",
+    "postalCode": "211 31",
+    "originalAddress": "Östra Förstadsgatan 6, 211 31 Malmö",
+    "coordinates": {
+      "lat": 55.60799785919079,
+      "lng": 13.014876062145957
+    },
+    "position": {
+      "precision": "exact",
+      "method": "address-point",
+      "source": {
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/sk%C3%A5ne%2Bl%C3%A4n/malm%C3%B6/%C3%B6stra%2Bf%C3%B6rstadsgatan%2B6/omr%C3%A5de/55.60799785919079%3A13.014876062145957",
+        "licence": "Ingen öppen licens angiven"
+      },
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för gatunumret. Entrén är inte separat verifierad."
+    },
+    "people": null,
+    "services": null,
+    "daikonRetailer": true,
+    "contact": {
+      "website": null,
+      "bookingUrl": "https://www.bokadirekt.se/places/starlight-salong-44338",
+      "email": "danellafakhro@gmail.com",
+      "phone": "040-12 37 77"
     }
   }
 ]
