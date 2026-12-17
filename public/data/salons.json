@@ -1226,77 +1226,6 @@
     }
   },
   {
-    "id": "HA-019",
-    "isDemo": false,
-    "isPreliminary": true,
-    "name": "Ekofrisören",
-    "city": "Norrköping",
-    "country": "Sverige",
-    "address": "Bredgatan 2",
-    "postalCode": "602 21",
-    "originalAddress": "Bredgatan 2, 602 21 Norrköping",
-    "coordinates": {
-      "lat": 58.591664,
-      "lng": 16.1825733
-    },
-    "geocoding": {
-      "provider": "OpenStreetMap via Photon",
-      "status": "approximate-position",
-      "reason": "Frisörnätverkets uttryckliga besöksanvisning anger ingång via Sandgatan 1 och bron Spången. Placeringen använder den kartlagda adresspunkten Sandgatan 1, inte en gatumittpunkt. Registrets Bredgatan 2 behålls; salongens exakta lokal/entré behöver bekräftas.",
-      "previousAssessment": {
-        "provider": "Nominatim / OpenStreetMap",
-        "status": "needs-review",
-        "reason": "Källan anger särskild entré via Sandgatan 1 och bron Spången. Rätt besöksentré behöver bekräftas.",
-        "query": "Bredgatan 2, 602 21 Norrköping, Sverige",
-        "fetchedAt": null
-      }
-    },
-    "people": [
-      {
-        "name": "Jenny Andersson",
-        "educations": null
-      }
-    ],
-    "services": null,
-    "daikonRetailer": null,
-    "legacy": {
-      "diplomaSymbol": null,
-      "daikonSymbol": null,
-      "educationStatement": "Enligt nätverkssidan: gått utbildning i hårbottenproblematik"
-    },
-    "contact": {
-      "website": "https://www.ekofrisoren.se/",
-      "bookingUrl": null,
-      "email": null,
-      "phone": "011-16 80 40"
-    },
-    "notes": "Namn från webbadress. Besöksinformation: i hälsobutiken Vårt Alternativ, ingång via Sandgatan 1 och bron Spången. Kontrollera rätt kartentré.",
-    "verification": {
-      "status": "Behöver bekräftas",
-      "confirmedAt": null,
-      "needsConfirmation": "e-post; bokningslänk (om sådan finns); utbildning och nivå per person; aktuella tjänster; DAIKON-status; kartkoordinater; bekräftelse av publicerade uppgifter"
-    },
-    "source": {
-      "file": "Haranalys_salongregister.xlsx",
-      "sheet": "Salongsregister",
-      "row": 26
-    },
-    "position": {
-      "precision": "approximate",
-      "source": {
-        "provider": "OpenStreetMap via Photon",
-        "url": "https://www.openstreetmap.org/node/1155327820",
-        "licence": "ODbL-1.0; © OpenStreetMap contributors"
-      },
-      "method": "mapped-address",
-      "reviewedOn": "2026-11-17",
-      "supportingUrls": [
-        "https://www.harinspiration.se/frisornatverk.html"
-      ],
-      "reviewNote": "Frisörnätverkets uttryckliga besöksanvisning anger ingång via Sandgatan 1 och bron Spången. Placeringen använder den kartlagda adresspunkten Sandgatan 1, inte en gatumittpunkt. Registrets Bredgatan 2 behålls; salongens exakta lokal/entré behöver bekräftas."
-    }
-  },
-  {
     "id": "HA-020",
     "isDemo": false,
     "isPreliminary": true,
@@ -1654,19 +1583,19 @@
     "name": "Extend",
     "city": "Stockholm",
     "country": "Sverige",
-    "address": "Östgötagatan 55",
-    "postalCode": "116 25",
-    "originalAddress": "Östgötagatan 55, 116 25 Stockholm",
+    "address": "Folkungagatan 61",
+    "postalCode": "116 22",
+    "originalAddress": "Folkungagatan 61, 116 22 Stockholm",
     "coordinates": {
-      "lat": 59.312478,
-      "lng": 18.077678
+      "lat": 59.3147565,
+      "lng": 18.0768111
     },
     "geocoding": {
-      "provider": "Hitta / användarunderlag",
+      "provider": "Hitta",
       "status": "address-match",
-      "matchedAddress": "Östgötagatan 55, 116 25 Stockholm",
-      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
-      "reviewedOn": "2026-11-25"
+      "matchedAddress": "Folkungagatan 61, 116 22 Stockholm",
+      "reason": "Adresspunkt för Folkungagatan 61 enligt Hitta. Användaren har bekräftat husnumret. Entrén är inte separat verifierad.",
+      "reviewedOn": "2026-12-17"
     },
     "people": null,
     "services": null,
@@ -1697,13 +1626,15 @@
       "precision": "exact",
       "method": "reviewed-address-point",
       "source": {
-        "provider": "Hitta / användarunderlag",
-        "url": "https://www.hitta.se/",
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/stockholms%2Bl%C3%A4n/stockholm/folkungagatan%2B61/omr%C3%A5de/59.314756505635536%3A18.076811075535108",
         "licence": "Ingen öppen licens angiven"
       },
-      "supportingUrls": [],
-      "reviewedOn": "2026-11-25",
-      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
+      "supportingUrls": [
+        "https://extend.nu/about/om-extend/"
+      ],
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för Folkungagatan 61 enligt Hitta. Användaren har bekräftat husnumret. Entrén är inte separat verifierad."
     }
   },
   {
@@ -1909,70 +1840,6 @@
     }
   },
   {
-    "id": "HA-029",
-    "isDemo": false,
-    "isPreliminary": true,
-    "name": "L-2",
-    "city": "Stockholm",
-    "country": "Sverige",
-    "address": "Löjtnantsgatan 2",
-    "postalCode": "115 50",
-    "originalAddress": "Löjtnantsgatan 2, 115 50 Stockholm",
-    "coordinates": {
-      "lat": 59.343773,
-      "lng": 18.083934
-    },
-    "geocoding": {
-      "provider": "Hitta / användarunderlag",
-      "status": "address-match",
-      "matchedAddress": "Löjtnantsgatan 2, 115 50 Stockholm",
-      "reason": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade.",
-      "reviewedOn": "2026-11-25"
-    },
-    "people": [
-      {
-        "name": "Elsa Söderlund",
-        "educations": null
-      }
-    ],
-    "services": null,
-    "daikonRetailer": null,
-    "legacy": {
-      "diplomaSymbol": true,
-      "daikonSymbol": true,
-      "educationStatement": "Enligt nätverkssidan: gått utbildning i hårbottenproblematik"
-    },
-    "contact": {
-      "website": "https://l-2.se/",
-      "bookingUrl": null,
-      "email": "elsa@l-2.se",
-      "phone": "08-50 00 56 56"
-    },
-    "notes": "Namn från webbadress. Fullständigt salongsnamn behöver bekräftas.",
-    "verification": {
-      "status": "Behöver bekräftas",
-      "confirmedAt": null,
-      "needsConfirmation": "bokningslänk (om sådan finns); utbildning och nivå per person; aktuella tjänster; DAIKON-status; kartkoordinater; bekräftelse av publicerade uppgifter"
-    },
-    "source": {
-      "file": "Haranalys_salongregister.xlsx",
-      "sheet": "Salongsregister",
-      "row": 36
-    },
-    "position": {
-      "precision": "exact",
-      "method": "reviewed-address-point",
-      "source": {
-        "provider": "Hitta / användarunderlag",
-        "url": "https://www.hitta.se/",
-        "licence": "Ingen öppen licens angiven"
-      },
-      "supportingUrls": [],
-      "reviewedOn": "2026-11-25",
-      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
-    }
-  },
-  {
     "id": "HA-030",
     "isDemo": false,
     "isPreliminary": true,
@@ -2041,77 +1908,6 @@
         "https://www.harinspiration.se/frisornatverk.html"
       ],
       "reviewNote": "OSM-noden är uttryckligen en gemensam entré med husnummer 47A&B på Vartoftagatan i Stockholm. Registeradressen 47A ingår, men salongens del/entré är inte bekräftad. Inte automatiskt vald som första träff."
-    }
-  },
-  {
-    "id": "HA-031",
-    "isDemo": false,
-    "isPreliminary": true,
-    "name": "Woo Head Spa",
-    "city": "Stockholm",
-    "country": "Sverige",
-    "address": "Hammarby Allé 83",
-    "postalCode": "120 63",
-    "originalAddress": "Hammarby Allé 83, 120 63 Stockholm",
-    "coordinates": {
-      "lat": 59.3037761,
-      "lng": 18.0917616
-    },
-    "geocoding": {
-      "provider": "OpenStreetMap",
-      "status": "address-match",
-      "reason": "OSM har en entrénod med exakt Hammarby Allé 83, Stockholm. Postnummer 120 62 avviker från 120 63, men adresspunkt och ort är entydiga.",
-      "previousAssessment": {
-        "provider": "Nominatim / OpenStreetMap",
-        "status": "needs-review",
-        "reason": "Gata och husnummer matchar men postnummer/ort avviker: källan 120 63, kartunderlaget 120 62.",
-        "query": "Hammarby Allé 83, 120 63 Stockholm, Sverige",
-        "fetchedAt": "2026-11-17T10:05:49.068Z"
-      }
-    },
-    "people": [
-      {
-        "name": "Jenny Thorsell",
-        "educations": null
-      }
-    ],
-    "services": null,
-    "daikonRetailer": null,
-    "legacy": {
-      "diplomaSymbol": true,
-      "daikonSymbol": null,
-      "educationStatement": "Enligt nätverkssidan: gått utbildning i hårbottenproblematik"
-    },
-    "contact": {
-      "website": "http://www.wooheadspa.se/",
-      "bookingUrl": null,
-      "email": "kontakt@wooheadspa.se",
-      "phone": "073-852 98 38"
-    },
-    "notes": "Namn från webbadress/logotyp.",
-    "verification": {
-      "status": "Behöver bekräftas",
-      "confirmedAt": null,
-      "needsConfirmation": "bokningslänk (om sådan finns); utbildning och nivå per person; aktuella tjänster; DAIKON-status; kartkoordinater; bekräftelse av publicerade uppgifter"
-    },
-    "source": {
-      "file": "Haranalys_salongregister.xlsx",
-      "sheet": "Salongsregister",
-      "row": 38
-    },
-    "position": {
-      "precision": "exact",
-      "source": {
-        "provider": "OpenStreetMap",
-        "url": "https://www.openstreetmap.org/node/2516720330",
-        "licence": "ODbL-1.0; © OpenStreetMap contributors"
-      },
-      "method": "mapped-entrance",
-      "reviewedOn": "2026-11-17",
-      "supportingUrls": [
-        "https://www.harinspiration.se/frisornatverk.html"
-      ],
-      "reviewNote": "OSM har en entrénod med exakt Hammarby Allé 83, Stockholm. Postnummer 120 62 avviker från 120 63, men adresspunkt och ort är entydiga."
     }
   },
   {

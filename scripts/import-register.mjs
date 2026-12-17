@@ -27,7 +27,8 @@ const currentStatus = value => {
   if (value == null || value === 'Ej bekräftat') return null;
   throw new Error(`Oväntad aktuell DAIKON-status: ${value}`);
 };
-const salons = snapshot.rows.map(({ row, fields: f }) => {
+const retiredIds = new Set(['HA-019', 'HA-029', 'HA-031']);
+const salons = snapshot.rows.filter(({ fields }) => !retiredIds.has(fields.ID)).map(({ row, fields: f }) => {
   const id = f.ID;
   if (!id || !f['Salong / verksamhet'] || ids.has(id)) throw new Error(`Saknat namn/id eller dubblett på rad ${row}`);
   ids.add(id);
@@ -109,7 +110,6 @@ ${table(missing)}
 
 * HA-004 Hamnsalongerna och HA-005 Pia’s Hår & Harmoni har samma fasta telefon men olika adresser. De behålls som två separata poster.
 * HA-027 Kim Beauty Room: ”Torsgatan 49 2” behöver klarläggas (gatunummer/våning).
-* HA-019 Ekofrisören: källan nämner ingång via Sandgatan 1 och bron Spången. Bekräfta rätt entré.
 * HA-042 Skönhetsmagasinet: Mariehamn ligger i Finland. Webblänken pekar på klipphornanydre.se, samma som HA-041; den är bevarad men bör kontrolleras särskilt.
 * HA-003 StudioSelindas saknar postnummer. Flera arbetsnamn är enligt arbetsbokens anmärkningar tolkade från länkar/logotyper; dessa är inte verifierade företagsnamn.
 

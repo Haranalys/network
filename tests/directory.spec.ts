@@ -56,14 +56,14 @@ test('kompakt register visar bara positiva DAIKON-markeringar och söker i alla 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Hitta hjälp nära dig' })).toBeVisible();
   await expect(page.locator('.salon-card')).toHaveCount(registry.length);
-  await expect(page.locator('.salon-card .daikon-badge')).toHaveCount(23);
+  await expect(page.locator('.salon-card .daikon-badge')).toHaveCount(22);
   await expect(page.locator('.leaflet-marker-icon')).toHaveCount(positionedCount);
   await expect(page.locator('.search-panel')).toBeVisible();
   const legend = page.getByRole('group', { name: 'Teckenförklaring' });
   await expect(legend.locator('.legend-retailer')).toContainText('Återförsäljare av DAIKON');
   await expect(legend.locator('.legend-note')).toContainText('Ett litet grönt D visar att salongen också är återförsäljare av DAIKON.');
   await expect(page.locator('.salon-card .qualification-badge .diploma')).toHaveCount(diplomaSalons.length);
-  await expect(page.locator('.salon-card .qualification-badge .trained')).toHaveCount(43);
+  await expect(page.locator('.salon-card .qualification-badge .trained')).toHaveCount(40);
   await expect(page.locator('select')).toHaveCount(0);
   await expect(page.getByText(/uppgift saknas|säljer inte DAIKON|så läser du kartan/i)).toHaveCount(0);
   await page.getByRole('searchbox').fill('Pia Heikkila');

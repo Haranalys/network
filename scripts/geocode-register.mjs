@@ -12,7 +12,6 @@ mkdirSync(resolve(root, 'docs'), { recursive: true });
 const cache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) : {};
 const normalize = value => (value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const manualReview = {
-  'HA-019': 'Källan anger särskild entré via Sandgatan 1 och bron Spången. Rätt besöksentré behöver bekräftas.',
   'HA-027': 'Adressen ”Torsgatan 49 2” är tvetydig (gatunummer/våning). Behöver klarläggas före placering.',
 };
 const queryFor = salon => [salon.originalAddress || [salon.address, salon.postalCode, salon.city].filter(Boolean).join(', '), salon.country].filter(Boolean).join(', ');

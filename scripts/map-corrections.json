@@ -185,22 +185,26 @@
       "country": "Sverige",
       "originalAddress": "Östgötagatan 55, 116 25 Stockholm"
     },
-    "updates": {},
+    "updates": {
+      "address": "Folkungagatan 61",
+      "postalCode": "116 22",
+      "originalAddress": "Folkungagatan 61, 116 22 Stockholm"
+    },
     "coordinates": {
-      "lat": 59.312478,
-      "lng": 18.077678
+      "lat": 59.3147565,
+      "lng": 18.0768111
     },
     "position": {
       "precision": "exact",
       "method": "reviewed-address-point",
       "source": {
-        "provider": "Hitta / användarunderlag",
-        "url": "https://www.hitta.se/",
+        "provider": "Hitta",
+        "url": "https://www.hitta.se/stockholms%2Bl%C3%A4n/stockholm/folkungagatan%2B61/omr%C3%A5de/59.314756505635536%3A18.076811075535108",
         "licence": "Ingen öppen licens angiven"
       },
-      "supportingUrls": [],
-      "reviewedOn": "2026-11-25",
-      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
+      "supportingUrls": ["https://extend.nu/about/om-extend/"],
+      "reviewedOn": "2026-12-17",
+      "reviewNote": "Adresspunkt för Folkungagatan 61 enligt Hitta. Användaren har bekräftat husnumret. Entrén är inte separat verifierad."
     }
   },
   {
@@ -229,34 +233,6 @@
       "supportingUrls": [],
       "reviewedOn": "2026-11-25",
       "reviewNote": "Adresspunkt för Torsgatan 49. Registrets Torsgatan 49 2 bevaras; sista tvåans betydelse och entré har inte antagits."
-    }
-  },
-  {
-    "id": "HA-029",
-    "expected": {
-      "name": "L-2",
-      "address": "Löjtnantsgatan 2",
-      "postalCode": "115 50",
-      "city": "Stockholm",
-      "country": "Sverige",
-      "originalAddress": "Löjtnantsgatan 2, 115 50 Stockholm"
-    },
-    "updates": {},
-    "coordinates": {
-      "lat": 59.343773,
-      "lng": 18.083934
-    },
-    "position": {
-      "precision": "exact",
-      "method": "reviewed-address-point",
-      "source": {
-        "provider": "Hitta / användarunderlag",
-        "url": "https://www.hitta.se/",
-        "licence": "Ingen öppen licens angiven"
-      },
-      "supportingUrls": [],
-      "reviewedOn": "2026-11-25",
-      "reviewNote": "Hittas adresspunkt enligt användarens underlag 2026-11-25. Avser den uttryckligen angivna registeradressen; aktuell verksamhet och entré är inte separat verifierade."
     }
   },
   {
